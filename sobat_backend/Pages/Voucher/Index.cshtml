@@ -1,0 +1,96 @@
+﻿@page "/Voucher/Index"
+@model sobat_backend.Pages.Vouchers.IndexModel
+@{
+    ViewData["Title"] = "Master Voucher (Batch)";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Master Voucher</h2>
+        <a class="btn btn-success" asp-page="./Generate">+ Generate Voucher</a>
+    </div>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-4">
+            <input name="Q" value="@Model.Q" class="form-control" placeholder="Cari ID Generate / Code / Group / Product / Prefix" />
+        </div>
+        <div class="col-md-2">
+            <select name="SortBy" class="form-select">
+                <option value="lastupdate" selected="@(Model.SortBy == "lastupdate")">Last Update</option>
+                <option value="idgen" selected="@(Model.SortBy == "idgen")">ID Generate</option>
+                <option value="groupid" selected="@(Model.SortBy == "groupid")">Group ID</option>
+                <option value="product" selected="@(Model.SortBy == "product")">Product</option>
+                <option value="jumlah" selected="@(Model.SortBy == "jumlah")">Jumlah Voucher</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="SortDir" class="form-select">
+                <option value="asc" selected="@(Model.SortDir == "asc")">Asc</option>
+                <option value="desc" selected="@(Model.SortDir == "desc")">Desc</option>
+            </select>
+        </div>
+        <div class="col-md-1">
+            <input type="number" name="PageSize" value="@Model.PageSize" min="1" max="200" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Filter</button>
+        </div>
+    </form>
+
+    <div class="table-responsive flex-grow-1 overflow-auto">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Action</th>
+                    <th>ID Generate</th>
+                    <th>Group ID</th>
+                    <th>Product</th>
+                    <th>Ukuran</th>
+                    <th>Prefix</th>
+                    <th class="text-end">Jumlah Voucher</th>
+                    <th>UserUpdate</th>
+                    <th>LastUpdate</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Rows)
+                {
+                    <tr>
+                        <td>
+                            <a class="btn btn-sm btn-primary"
+                               asp-page="./Export"
+                               asp-route-idGenerate="@r.IdGenerate">
+                                Export
+                            </a>
+                        </td>
+                        <td>@r.IdGenerate</td>
+                        <td>@r.GroupId</td>
+                        <td>@r.Product</td>
+                        <td>@r.Ukuran</td>
+                        <td>@r.Prefix</td>
+                        <td class="text-end">@r.JumlahVoucher</td>
+                        <td>@r.UserUpdate</td>
+                        <td>@(r.LastUpdate?.ToString("dd/MM/yy HH:mm"))</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model.Total > Model.PageSize)
+    {
+        var totalPages = (int)Math.Ceiling((double)Model.Total / Model.PageSize);
+        <nav class="mt-2">
+            <ul class="pagination">
+                <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                    <a class="page-link" href="?@($"Q={Model.Q}&SortBy={Model.SortBy}&SortDir={Model.SortDir}&PageSize={Model.PageSize}&Page={Model.Page - 1}")">Prev</a>
+                </li>
+                <li class="page-item disabled"><span class="page-link">Page @Model.Page / @totalPages</span></li>
+                <li class="page-item @(Model.Page >= totalPages ? "disabled" : "")">
+                    <a class="page-link" href="?@($"Q={Model.Q}&SortBy={Model.SortBy}&SortDir={Model.SortDir}&PageSize={Model.PageSize}&Page={Model.Page + 1}")">Next</a>
+                </li>
+            </ul>
+        </nav>
+    }
+</div>

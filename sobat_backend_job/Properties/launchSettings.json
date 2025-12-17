@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "sobat_backend_job": {
+      "commandName": "Project",
+      "commandLineArgs": "--port 7174",
+      "launchBrowser": false
+    }
+  }
+}

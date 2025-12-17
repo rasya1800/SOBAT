@@ -1,0 +1,173 @@
+﻿@page "/Dashboard/Beranda"
+@model sobat_backend.Pages.Dashboard.BerandaModel
+@{
+    ViewData["Title"] = "Beranda";
+}
+
+<div class="container-fluid">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a asp-page="/Dashboard/Beranda">Beranda</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Ringkasan</li>
+            </ol>
+        </nav>
+
+        <form method="get" class="d-flex align-items-center gap-2">
+            <select name="Period" class="form-select form-select-sm" onchange="this.form.submit()">
+                <option value="7d" selected="@(Model.Period == "7d")">7 hari</option>
+                <option value="30d" selected="@(Model.Period == "30d")">30 hari</option>
+                <option value="90d" selected="@(Model.Period == "90d")">90 hari</option>
+            </select>
+        </form>
+    </div>
+
+    <div class="row g-3">
+        @* KPI cards *@
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Active Customers</div>
+                    <div class="fs-4 fw-bold">@Model.ActiveCustomers</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">New Customers</div>
+                    <div class="fs-4 fw-bold">@Model.NewCustomers</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Points Earned (+)</div>
+                    <div class="fs-4 fw-bold">@Model.PointsIn</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Points Redeemed (−)</div>
+                    <div class="fs-4 fw-bold">@Model.PointsOut</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">PPOB Pending</div>
+                    <div class="fs-4 fw-bold">@Model.PpobPending</div>
+                    <a asp-page="/PPOB/Index" class="small">Lihat Outstanding</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">PPOB Fail @((Model.Period != "all") ? $"({Model.Period})" : "")</div>
+                    <div class="fs-4 fw-bold">@Model.PpobFail</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Voucher Generated</div>
+                    <div class="fs-4 fw-bold">@Model.VoucherGen</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <a asp-page="/Voucher/Report">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Voucher Redeemed</div>
+                    <div class="fs-4 fw-bold">@Model.VoucherRedeem</div>
+                </div>
+            </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-12 col-xl-7">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 fw-semibold">Points In vs Out</div>
+                <div class="card-body">
+                    <canvas id="ptsChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 fw-semibold">Transaksi Terbaru</div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-sm mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Customer</th>
+                                    <th>Ket</th>
+                                    <th class="text-center">Dir</th>
+                                    <th class="text-end">Point</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var r in Model.Latest)
+                                {
+                                    <tr>
+                                        <td>@r.Tanggal.ToString("dd/MM HH:mm")</td>
+                                        <td>@r.Customer</td>
+                                        <td>@r.Ket</td>
+                                        <td class="text-center">@r.Dir</td>
+                                        <td class="text-end">@r.Point</td>
+                                        <td>@r.Status</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-0 text-end">
+                    <a asp-page="/PointHistory/Index" class="btn btn-outline-secondary btn-sm">Lihat Semua</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/chart.umd.min.js"></script>
+    <script>
+        // Chart data dari server
+        const labels = @Html.Raw(Model.LabelsJson);
+        const din = @Html.Raw(Model.PointsInJson);
+        const dout = @Html.Raw(Model.PointsOutJson);
+
+        const ctx = document.getElementById('ptsChart');
+        if (ctx && labels.length) {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        { label: 'Points +', data: din, tension: .3 },
+                        { label: 'Points -', data: dout, tension: .3 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        }
+    </script>
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+  <!-- Izinkan HTTP untuk IP backend kamu (DEV). -->
+  <domain-config cleartextTrafficPermitted="true">
+    <domain includeSubdomains="true">https://acum-sobat-dev.azurewebsites.net</domain>
+  </domain-config>
+
+  <!-- Alternatif (lebih longgar, DEV only):
+  <base-config cleartextTrafficPermitted="true" />
+  -->
+</network-security-config>

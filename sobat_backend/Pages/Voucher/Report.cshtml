@@ -1,0 +1,95 @@
+﻿@page "/Voucher/Report"
+@model sobat_backend.Pages.Voucher.ReportModel
+@{
+    ViewData["Title"] = "Report Voucher";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+    <h2 class="mb-3">📊 Report Voucher Drilldown</h2>
+    <div class="d-flex justify-content-end mb-3">
+    <a asp-page-handler="ExportCsv" class="btn btn-sm btn-success">
+        ⬇ Export to CSV
+    </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th style="width:220px">Nama Group</th>
+                    <th style="width:180px">Group</th>
+                    <th style="width:200px">ID Generate</th>
+                    <th class="text-end">Total Voucher</th>
+                    <th class="text-end">Sudah Dipakai</th>
+                    <th class="text-end">Belum Dipakai</th>
+                    <th class="text-center">Tanggal Cetak</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ng in Model.NameGroupSummary)
+                {
+                    <!-- Level 1: Nama Group -->
+                    <tr class="table-info" data-bs-toggle="collapse" data-bs-target="#ng-@ng.ItemGroup.Replace(" ","")" style="cursor:pointer">
+                        <td><span class="me-2">▶</span><b>@ng.ItemGroup</b></td>
+                        <td colspan="6">Klik untuk lihat group (@ng.TotalVoucher voucher)</td>
+                    </tr>
+
+                    <tr class="collapse" id="ng-@ng.ItemGroup.Replace(" ","")">
+                        <td colspan="7" class="p-0">
+                            <table class="table mb-0 table-bordered">
+                                @foreach (var g in Model.GroupSummary.Where(x => x.ItemGroup == ng.ItemGroup))
+                                {
+                                    <!-- Level 2: Group -->
+                                    <tr class="table-light" data-bs-toggle="collapse" data-bs-target="#g-@g.Group.Replace(" ","")-@g.ItemGroup.Replace(" ","")" style="cursor:pointer">
+                                        <td style="width:220px"></td>
+                                        <td><span class="me-2">▶</span><b>@g.Group</b></td>
+                                        <td colspan="5">Klik untuk lihat batch (@g.TotalVoucher voucher)</td>
+                                    </tr>
+
+                                    <tr class="collapse" id="g-@g.Group.Replace(" ","")-@g.ItemGroup.Replace(" ","")">
+                                        <td colspan="7" class="p-0">
+                                            <table class="table mb-0">
+                                                <!-- Level 3: Batch -->
+                                                @foreach (var b in Model.BatchSummary.Where(x => x.ItemGroup == ng.ItemGroup && x.Group == g.Group))
+                                                {
+                                                    <tr>
+                                                        <td style="width:220px"></td>
+                                                        <td style="width:180px"></td>
+                                                        <td>@b.IdGenerate</td>
+                                                        <td class="text-end">
+                                                            <span class="badge bg-secondary">@b.TotalVoucher</span>
+                                                        </td>
+                                                        <td class="text-end">
+                                                            <span class="badge bg-success">@b.SudahDipakai</span>
+                                                        </td>
+                                                        <td class="text-end">
+                                                            <span class="badge bg-danger">@b.BelumDipakai</span>
+                                                        </td>
+                                                        <td class="text-center">@b.TanggalCetak?.ToString("dd/MM/yyyy")</td>
+                                                    </tr>
+                                                }
+                                            </table>
+                                        </td>
+                                    </tr>
+                                }
+                            </table>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Ganti ikon expand/collapse
+        document.addEventListener('click', function (e) {
+            if (e.target.closest('tr[data-bs-toggle="collapse"]')) {
+                const icon = e.target.closest('tr').querySelector('span');
+                if (icon) {
+                    icon.textContent = icon.textContent === "▶" ? "▼" : "▶";
+                }
+            }
+        });
+    </script>
+}

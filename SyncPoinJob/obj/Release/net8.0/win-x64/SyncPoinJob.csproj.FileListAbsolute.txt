@@ -1,0 +1,15 @@
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\bin\Release\net8.0\win-x64\SyncPoinJob.exe
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\bin\Release\net8.0\win-x64\SyncPoinJob.deps.json
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\bin\Release\net8.0\win-x64\SyncPoinJob.runtimeconfig.json
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\bin\Release\net8.0\win-x64\SyncPoinJob.dll
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\bin\Release\net8.0\win-x64\SyncPoinJob.pdb
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\obj\Release\net8.0\win-x64\SyncPoinJob.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\obj\Release\net8.0\win-x64\SyncPoinJob.AssemblyInfoInputs.cache
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\obj\Release\net8.0\win-x64\SyncPoinJob.AssemblyInfo.cs
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\obj\Release\net8.0\win-x64\SyncPoinJob.csproj.CoreCompileInputs.cache
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\obj\Release\net8.0\win-x64\SyncPoinJob.sourcelink.json
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\obj\Release\net8.0\win-x64\SyncPoinJob.dll
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\obj\Release\net8.0\win-x64\refint\SyncPoinJob.dll
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\obj\Release\net8.0\win-x64\SyncPoinJob.pdb
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\obj\Release\net8.0\win-x64\SyncPoinJob.genruntimeconfig.cache
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\SyncPoinJob\obj\Release\net8.0\win-x64\ref\SyncPoinJob.dll

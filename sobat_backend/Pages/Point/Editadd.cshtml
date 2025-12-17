@@ -1,0 +1,90 @@
+﻿@page "/Points/Editadd"
+@model sobat_backend.Pages.Points.EditaddModel
+@{
+    ViewData["Title"] = "Master Point Detail";
+    var isCreate = Model.Input.ID_ == 0;
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+    <h2 class="mb-3">@ViewData["Title"]</h2>
+
+    <form method="post" class="d-flex flex-column gap-3">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Input.ID_" />
+
+        <div class="row g-3">
+            <!-- LEFT -->
+            <div class="col-lg-6">
+                <table class="table table-sm table-bordered mb-0">
+                    <tbody>
+                        <tr>
+                            <th style="width:35%">Point</th>
+                            <td>
+                                <input asp-for="Input.POINT" type="number" min="0" step="1" class="form-control form-control-sm" />
+                                <span class="text-danger" asp-validation-for="Input.POINT"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Code</th>
+                            <td><input asp-for="Input.CODE_" class="form-control form-control-sm" readonly /></td>
+                        </tr>
+                        <tr>
+                            <th>Type</th>
+                            <td><input asp-for="Input.TYPE_" class="form-control form-control-sm" readonly /></td>
+                        </tr>
+                        <tr>
+                            <th>Nilai Point</th>
+                            <td><input asp-for="Input.NILAI_POINT" type="number" class="form-control form-control-sm" readonly /></td>
+                        </tr>
+                        <tr>
+                            <th>Hadiah</th>
+                            <td><input asp-for="Input.HADIAH" class="form-control form-control-sm" readonly /></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="col-lg-6">
+                <table class="table table-sm table-bordered mb-0">
+                    <tbody>
+                        <tr>
+                            <th>Display Point</th>
+                            <td><input asp-for="Input.DISPLAY_POINT" type="number" class="form-control form-control-sm" /></td>
+                        </tr>
+                        <tr>
+                            <th style="width:50%">Status ACUM</th>
+                            <td class="text-center">
+                                <input type="checkbox" class="form-check-input" id="StatusMain"
+                                       name="Input.STATUS" value="true" @(Model.Input.STATUS == true ? "checked" : null) />
+                                <input type="hidden" name="Input.STATUS" value="false" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Status API</th>
+                            <td class="text-center">
+                                <input type="checkbox" class="form-check-input" id="StatusApiMain"
+                                       name="Input.STATUS_API" value="true" @(Model.Input.STATUS_API == true ? "checked" : null) />
+                                <input type="hidden" name="Input.STATUS_API" value="false" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-2">
+            <a asp-page="./Index" class="btn btn-outline-secondary">Back</a>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+
+        @if (TempData["Message"] is string msg)
+        {
+            <div class="alert alert-info mt-3">@msg</div>
+        }
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

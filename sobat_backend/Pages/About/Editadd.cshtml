@@ -1,0 +1,51 @@
+﻿@page
+@model sobat_backend.Pages.About.EditaddModel
+@{
+    ViewData["Title"] = (Model.Input.Id == 0 ? "Tambah About Us" : "Edit About Us");
+}
+
+<h2 class="mb-3">@ViewData["Title"]</h2>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Input.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Konten (bisa HTML)</label>
+        <textarea asp-for="Input.AboutDesc" class="form-control" id="Input_AboutDesc" rows="10"></textarea>
+        <span class="form-text">Isi dengan teks/HTML. Ditampilkan di aplikasi.</span>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Simpan</button>
+    <a asp-page="./Index" class="btn btn-secondary">Batal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <!-- CKEditor 5 Classic (CDN) -->
+    <script src="~/js/ckeditor.js" /></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          const el = document.getElementById('Input_AboutDesc');
+          if (!el) return;
+          ClassicEditor.create(el, {
+            toolbar: {
+              items: [
+                'heading','|','bold','italic','underline','strikethrough','link',
+                'bulletedList','numberedList','blockQuote','insertTable','outdent','indent',
+                '|','undo','redo'
+              ]
+            },
+            table: { contentToolbar: ['tableColumn','tableRow','mergeTableCells'] },
+            link: { decorators: { addTargetToExternalLinks: true } }
+          }).then(editor => {
+            const form = el.closest('form');
+            form.addEventListener('submit', () => {
+              if (typeof editor.updateSourceElement === 'function') editor.updateSourceElement();
+              el.value = editor.getData();
+            });
+            window.aboutEditor = editor;
+          }).catch(console.error);
+        });
+    </script>
+}

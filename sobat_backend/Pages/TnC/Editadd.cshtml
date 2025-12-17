@@ -1,0 +1,40 @@
+﻿@page
+@model sobat_backend.Pages.TnC.EditaddModel
+@{
+    ViewData["Title"] = (Model.Input.Id == 0 ? "Tambah TnC" : "Edit TnC");
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+
+<h2 class="mb-3">@ViewData["Title"]</h2>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Input.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">No. Urut</label>
+        <input asp-for="Input.NoUrut" class="form-control" />
+        <span asp-validation-for="Input.NoUrut" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Judul</label>
+        <input asp-for="Input.Title" class="form-control" />
+        <span asp-validation-for="Input.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Deskripsi</label>
+        <textarea asp-for="Input.DescTnc" class="form-control" id="Input_DescTnc" rows="8"></textarea>
+    </div>
+
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" asp-for="Input.Status" />
+        <label class="form-check-label" for="Input_Status">Aktif</label>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Simpan</button>
+    <a asp-page="./Index" class="btn btn-secondary">Batal</a>
+</form>
+</div>

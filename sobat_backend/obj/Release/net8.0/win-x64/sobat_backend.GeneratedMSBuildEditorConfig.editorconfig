@@ -1,0 +1,185 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = sobat_backend
+build_property.RootNamespace = sobat_backend
+build_property.ProjectDir = C:\Users\dicky.afriansyah\Documents\Project\Apk Sobat\ACUM_Sobat_project_git\sobat_backend\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\dicky.afriansyah\Documents\Project\Apk Sobat\ACUM_Sobat_project_git\sobat_backend
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/About/Editadd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWJvdXRcRWRpdGFkZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/About/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWJvdXRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/AppUser/Editadd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXBwVXNlclxFZGl0YWRkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/AppUser/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXBwVXNlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Customers/DeleteCustReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ3VzdG9tZXJzXERlbGV0ZUN1c3RSZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Customers/Editadd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ3VzdG9tZXJzXEVkaXRhZGQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Customers/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ3VzdG9tZXJzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Dashboard/Beranda.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkXEJlcmFuZGEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Events/Editadd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXZlbnRzXEVkaXRhZGQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Events/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXZlbnRzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/FAQ/Editadd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRkFRXEVkaXRhZGQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/FAQ/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRkFRXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Itemgroup/Editadd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSXRlbWdyb3VwXEVkaXRhZGQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Itemgroup/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSXRlbWdyb3VwXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Katalog/Editadd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcS2F0YWxvZ1xFZGl0YWRkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Katalog/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcS2F0YWxvZ1xpbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcbG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/logout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcbG9nb3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Point/Editadd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUG9pbnRcRWRpdGFkZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Point/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUG9pbnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/PPOB/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUFBPQlxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Privacy/Editadd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeVxFZGl0YWRkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Privacy/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Shared/_Sidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9TaWRlYmFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/TnC/Editadd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVG5DXEVkaXRhZGQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/TnC/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVG5DXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Transaction/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVHJhbnNhY3Rpb25cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Voucher/Editadd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVm91Y2hlclxFZGl0YWRkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Voucher/Export.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVm91Y2hlclxFeHBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Voucher/Generate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVm91Y2hlclxHZW5lcmF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Voucher/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVm91Y2hlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Voucher/Report.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVm91Y2hlclxSZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dicky.afriansyah/Documents/Project/Apk Sobat/ACUM_Sobat_project_git/sobat_backend/Pages/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-my7tbyjlkd

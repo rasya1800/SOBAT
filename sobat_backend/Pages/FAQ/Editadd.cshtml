@@ -1,0 +1,87 @@
+﻿@page "/FAQ/Editadd"
+@model sobat_backend.Pages.FAQ.EditaddModel
+@{
+    ViewData["Title"] = (Model.Input.Id == 0 ? "Tambah FAQ" : "Edit FAQ");
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+    <h2 class="mb-3">@ViewData["Title"]</h2>
+    @if (TempData["Message"] is string msg)
+    {
+        <div class="alert alert-warning mt-3">@msg</div>
+    }
+    <form method="post" class="d-flex flex-column gap-3">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <input type="hidden" asp-for="Input.Id" />
+        <div class="mb-3">
+            <label class="form-label">No. Urut</label>
+            <input asp-for="Input.nourut" class="form-control" />
+            <span asp-validation-for="Input.nourut" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Pertanyaan</label>
+            <input asp-for="Input.Question" class="form-control" />
+            <span asp-validation-for="Input.Question" class="text-danger"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="form-label">Jawaban (bisa HTML)</label>
+            <textarea asp-for="Input.Answer" class="form-control" id="Input_Answer" rows="8"></textarea>
+            <span class="form-text">Kamu bisa isi HTML atau teks biasa.</span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" asp-for="Input.IsActive" />
+            <label class="form-check-label" for="Input_IsActive">Aktif</label>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <form method="post" asp-page-handler="Cancel" class="d-inline">
+                @Html.AntiForgeryToken()
+                <button class="btn btn-outline-secondary">Back</button>
+            </form>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+
+        @if (TempData["Message"] is string msg)
+        {
+            <div class="alert alert-warning mt-3">@msg</div>
+        }
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+
+    <script src="~/js/ckeditor.js" /></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          const el = document.getElementById('Input_Answer');
+          if (!el) return;
+
+          ClassicEditor.create(el, {
+            toolbar: {
+              items: [
+                'heading','|','bold','italic','underline','strikethrough','link',
+                'bulletedList','numberedList','blockQuote','insertTable','outdent','indent',
+                '|','undo','redo'
+              ]
+            },
+            table: { contentToolbar: ['tableColumn','tableRow','mergeTableCells'] },
+            link: { decorators: { addTargetToExternalLinks: true } }
+          }).then(editor => {
+            const form = el.closest('form');
+            form.addEventListener('submit', () => {
+              if (typeof editor.updateSourceElement === 'function') editor.updateSourceElement();
+              el.value = editor.getData();
+            });
+            window.faqEditor = editor;
+          }).catch(console.error);
+        });
+    </script>
+}

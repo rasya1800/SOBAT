@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "359322733977",
+    "project_id": "mobile-notif1",
+    "storage_bucket": "mobile-notif1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:359322733977:android:e94dea330970de15f2d708",
+        "android_client_info": {
+          "package_name": "com.aquaproof.sobat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBvpRJaZe22azIb-kZKFTndbibeeqVUhZs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,154 @@
+﻿@* Sidebar kiri *@
+@{
+    Func<string, bool> IsActive = (string pathPrefix) =>
+        Context.Request.Path.StartsWithSegments(pathPrefix, StringComparison.OrdinalIgnoreCase);
+}
+<aside class="sb-sidenav  sb-sidenav-compact">
+    <nav class="sb-sidenav-menu">
+
+        <div class="sb-sidenav-header text-center d-flex">
+            <img src="~/assets/logo_sidebar.png" class="sb-logo" alt="logo" />
+        </div>
+
+
+        <!-- HOME -->
+        <div class="sb-section">Beranda</div>
+        <a class="sb-link @(IsActive("/Dashboard/Beranda") || Context.Request.Path == "/Dashboard/Beranda" ? "active" : "")"
+           asp-page="/Dashboard/Beranda">
+            <i class="bi bi-house-door me-2"></i> Beranda
+        </a>
+
+        <!-- MASTER (collapsible) -->
+        <div class="sb-section d-flex align-items-center justify-content-between">
+            <span>Master</span>
+            <button class="btn btn-sm btn-link p-0" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#menuMaster" aria-expanded="true">
+                <i class="bi bi-chevron-down"></i>
+            </button>
+        </div>
+
+        <div id="menuMaster" class="collapse show">
+
+            <a class="sb-link @(IsActive("/AppUser/Index") ? "active" : "")"
+               asp-page="/AppUser/Index">
+                <i class="bi bi-people me-2"></i>
+                Master User
+            </a>
+
+            <a class="sb-link @(IsActive("/Customers/Index") ? "active" : "")"
+               asp-page="/Customers/Index">
+                <i class="bi bi-person-circle me-2"></i>
+                Master Customer
+            </a>
+
+            <a class="sb-link @(IsActive("/Katalog/Index") ? "active" : "")"
+               asp-page="/Katalog/Index">
+                <i class="bi bi-box-seam me-2"></i>
+                Master Product Catalog
+            </a>
+
+            <a class="sb-link @(IsActive("/Events/Index") ? "active" : "")"
+               asp-page="/Events/Index">
+                <i class="bi bi-calendar2-event me-2"></i>
+                Master Event
+            </a>
+            
+            <a class="sb-link @(IsActive("/Itemgroup/Index") ? "active" : "")"
+               asp-page="/Itemgroup/Index">
+                <i class="bi bi-archive me-2"></i>
+                Master Item Group
+            </a>
+
+            <a class="sb-link @(IsActive("/Voucher/Index") ? "active" : "")"
+               asp-page="/Voucher/Index">
+                <i class="bi bi-credit-card me-2"></i>
+                Master Voucher
+            </a>
+
+            <a class="sb-link @(IsActive("/Point/Index") ? "active" : "")"
+               asp-page="/Point/Index">
+                <i class="bi bi-gift me-2"></i>
+                Master Point
+            </a>
+        </div>
+
+        <!-- DASHBOARD SETTING -->
+        <div class="sb-section d-flex align-items-center justify-content-between">
+            <span>Dashboard Setting</span>
+            <button class="btn btn-sm btn-link p-0" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#menuDashboard" aria-expanded="true">
+                <i class="bi bi-chevron-down"></i>
+            </button>
+        </div>
+
+        <div id="menuDashboard" class="collapse show">
+
+            <a class="sb-link @(IsActive("/TNC/Index") ? "active" : "")"
+               asp-page="/TNC/Index">
+                <i class="bi bi-file-text me-2"></i>
+                Term & Conditions
+            </a>
+
+            <a class="sb-link @(IsActive("/Privacy/Index") ? "active" : "")"
+               asp-page="/Privacy/Index">
+                <i class="bi bi-shield-lock me-2"></i>
+                Privacy Policy
+            </a>
+
+            <a class="sb-link @(IsActive("/FAQ/Index") ? "active" : "")"
+               asp-page="/FAQ/Index">
+                <i class="bi bi-question me-2"></i>
+                Frequently Asked Questions
+            </a>
+
+            <a class="sb-link @(IsActive("/About/Index") ? "active" : "")"
+               asp-page="/About/Index">
+                <i class="bi bi-info me-2"></i>
+                About us
+            </a>
+          
+        </div>
+
+        <div class="sb-section d-flex align-items-center justify-content-between">
+            <span>Transaction</span>
+            <button class="btn btn-sm btn-link p-0" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#menuTrx" aria-expanded="true">
+                <i class="bi bi-chevron-down"></i>
+            </button>
+        </div>
+
+        <div id="menuTrx" class="collapse show">
+
+            <a class="sb-link @(IsActive("/Transaction/Index") ? "active" : "")"
+               asp-page="/Transaction/Index">
+                <i class="bi bi-clock-history me-2"></i>
+                Form History Transaction customer
+            </a>
+
+            <a class="sb-link @(IsActive("/PPOB/Index") ? "active" : "")"
+               asp-page="/PPOB/Index">
+                <i class="bi bi-diagram-3 me-2"></i>
+                Form PPOB Payment Gateway Overview API
+            </a>
+
+            <a class="sb-link @(IsActive("/Voucher/Report") ? "active" : "")"
+               asp-page="/Voucher/Report">
+                <i class="bi bi-book me-2"></i>
+                Report Voucher Used & not Used
+            </a>
+
+            <a class="sb-link @(IsActive("/Customers/DeleteCustReport") ? "active" : "")"
+               asp-page="/Customers/DeleteCustReport">
+                <i class="bi bi-trash2 me-2"></i>
+                Report Delete Customer
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- Footer di dalam sidebar (tetap di bawah) -->
+    <div class="sb-sidenav-footer">
+    <span>&nbsp;</span>
+    </div>
+</aside>

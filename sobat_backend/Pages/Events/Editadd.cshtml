@@ -1,0 +1,87 @@
+﻿@page "/Events/Editadd"
+@model sobat_backend.Pages.Events.EditaddModel
+@{
+    ViewData["Title"] = "Event";
+    var isCreate = Model.Input.Id == 0;
+    var title = isCreate ? "Add Event" : "Event Detail";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+    <h2 class="mb-3">@title</h2>
+
+    <form method="post" enctype="multipart/form-data" class="d-flex flex-column gap-3">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Input.Id" />
+
+        <div class="row g-3">
+            <div class="col-md-">
+                <label class="form-label">No. Urut</label>
+                <input asp-for="Input.nourut" class="form-control" />
+                <span asp-validation-for="Input.nourut" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label for="Input_Title" class="form-label">Event Name</label>
+                <input id="Input_Title" name="Input.Title" value="@Model.Input.Title" class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label for="Input_StartDate" class="form-label">Start Date</label>
+                <input id="Input_StartDate" name="Input.StartDate" value="@(Model.Input.StartDate?.ToString("yyyy-MM-ddTHH:mm") ?? "")" type="datetime-local" class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label for="Input_EndDate" class="form-label">End Date</label>
+                <input id="Input_EndDate" name="Input.EndDate" value="@(Model.Input.EndDate?.ToString("yyyy-MM-ddTHH:mm") ?? "")" type="datetime-local" class="form-control" />
+            </div>
+
+            <div class="col-12">
+                <label for="Input_Description" class="form-label">Description</label>
+                <textarea id="Input_Description" name="Input.Description" rows="4" class="form-control">@Model.Input.Description</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Type</label>
+                <select asp-for="Input.Type" asp-items="Model.TypeOptions" class="form-control"></select>
+                <span asp-validation-for="Input.Type" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- upload image -->
+        <div class="mb-3">
+            <label class="form-label">Image</label>
+            <input type="file" asp-for="ImageFile" class="form-control" accept="image/*,image/svg+xml" />
+            <div class="form-text">Mendukung JPG, PNG, WEBP, GIF, dan SVG.</div>
+            <span asp-validation-for="ImageFile" class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" asp-for="RemoveImage" />
+            <label class="form-check-label" for="RemoveImage">Hapus gambar</label>
+        </div>
+
+        @* Preview *@
+        @if (!string.IsNullOrEmpty(Model.ImagePreviewDataUrl))
+        {
+            <div class="mb-3">
+                <label class="form-label">Preview</label><br />
+                <img src="@Model.ImagePreviewDataUrl" alt="preview" style="max-width: 320px; height: auto;" />
+            </div>
+        }
+
+        <div class="d-flex justify-content-between">
+            <button type="submit"
+                    class="btn btn-outline-secondary"
+                    formnovalidate
+                    formmethod="post"
+                    formaction="@Url.Page("/Events/Editadd", new { handler = "Cancel" })">
+                Back
+            </button>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

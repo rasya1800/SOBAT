@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- https://go.microsoft.com/fwlink/?LinkID=208121. -->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\sobat_backend\bin\Release\net8.0\publish\</_PublishTargetUrl>
+    <History>True|2025-09-11T09:23:03.6762915Z||;True|2025-09-11T16:11:20.8747244+07:00||;True|2025-09-11T15:59:34.0626887+07:00||;False|2025-09-11T15:59:06.9421189+07:00||;False|2025-09-11T15:57:27.4401700+07:00||;False|2025-09-11T15:49:26.5188840+07:00||;False|2025-09-11T15:49:01.4825080+07:00||;True|2025-09-11T15:38:02.7870332+07:00||;True|2025-09-11T15:02:17.2708724+07:00||;False|2025-09-11T14:49:27.3857287+07:00||;False|2025-09-11T14:46:44.4956530+07:00||;False|2025-09-11T14:45:19.2716505+07:00||;False|2025-09-11T14:45:05.3214880+07:00||;True|2025-09-11T14:15:35.5864583+07:00||;True|2025-09-11T13:40:30.5290548+07:00||;True|2025-08-28T14:18:02.8563865+07:00||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,72 @@
+﻿@page "/login"
+@model sobat_backend.Pages.LoginModel
+@{
+    Layout = null;
+}
+
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOBAT Admin System - Login</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/sobat_backend.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <section class="vh-100">
+        <div class="container-fluid h-custom">
+            <div class="row d-flex justify-content-center align-items-center h-100">
+                <div class="col-md-9 col-lg-6 col-xl-5">
+                    <img src="~/assets/login.svg" class="img-fluid" alt="Login">
+                </div>
+
+                <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+                    <div class="border border-3 rounded-4 shadow-lg p-4 bg-white">
+                        <div class="text-center p-3 rounded-top" style="background-color:#12429A;">
+                            <img src="~/assets/logo.png" class="img-fluid" alt="Logo" width="40%">
+                            <h4 class="fw-bold mb-0 text-white">Admin Management System</h4>
+                        </div>
+
+                        <br />
+
+                        <!-- FORM: submit ke handler OnPostAsync -->
+                        <form method="post">
+                            @* Anti-forgery otomatis disisipkan oleh form tag helper *@
+
+                            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                            {
+                                <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+                            }
+
+                            <div class="form-outline mb-4">
+                                <input asp-for="Username" id="username" class="form-control form-control-lg" placeholder="Input Username" />
+                            </div>
+
+                            <div class="form-outline mb-3">
+                                <input asp-for="Password" id="password" type="password" class="form-control form-control-lg" placeholder="Input password" />
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input me-2" type="checkbox" id="remember" />
+                                <label class="form-check-label" for="remember">Remember me</label>
+                            </div>
+
+                            <div class="text-center text-lg-start mt-4 pt-2">
+                                <button type="submit" class="btn btn-primary btn-lg btn-login"
+                                        style="padding-left:2.5rem;padding-right:2.5rem;background-color:#12429A;border-color:#12429A;">
+                                    Login
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

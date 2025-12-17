@@ -1,0 +1,228 @@
+﻿@page "/AppUser/Index"
+@model sobat_backend.Pages.AppUsers.IndexModel
+@{
+    ViewData["Title"] = "App Users";
+}
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+
+    <!-- Title + Add button -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">App Users</h2>
+        <a class="btn btn-success" asp-page="./Editadd">+ Add User</a> 
+    </div>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-3">
+            <input name="Q" value="@Model.Q" class="form-control" placeholder="Cari nama/login/email..." />
+        </div>
+
+        <div class="col-md-2">
+            <select name="IsActive" class="form-select">
+                @if (Model.IsActive is null)
+                {
+                    <option value="" selected>-- All Status --</option>
+                }
+                else
+                {
+                    <option value="">-- All Status --</option>
+                }
+
+                @if (Model.IsActive == true)
+                {
+                    <option value="true" selected>Active</option>
+                }
+                else
+                {
+                    <option value="true">Active</option>
+                }
+
+                @if (Model.IsActive == false)
+                {
+                    <option value="false" selected>Inactive</option>
+                }
+                else
+                {
+                    <option value="false">Inactive</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <select name="SortBy" class="form-select">
+                @{
+                    var sb = (Model.SortBy ?? "created");
+                }
+
+                @if (sb == "created")
+                {
+                    <option value="created" selected>Created</option>
+                }
+                else
+                {
+                    <option value="created">Created</option>
+                }
+                @if (sb == "name")
+                {
+                    <option value="name" selected>Name</option>
+                }
+                else
+                {
+                    <option value="name">Name</option>
+                }
+                @if (sb == "login")
+                {
+                    <option value="login" selected>Login</option>
+                }
+                else
+                {
+                    <option value="login">Login</option>
+                }
+                @if (sb == "email")
+                {
+                    <option value="email" selected>Email</option>
+                }
+                else
+                {
+                    <option value="email">Email</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <select name="SortDir" class="form-select">
+                @{
+                    var sd = (Model.SortDir ?? "desc");
+                }
+
+                @if (sd == "asc")
+                {
+                    <option value="asc" selected>Asc</option>
+                }
+                else
+                {
+                    <option value="asc">Asc</option>
+                }
+                @if (sd == "desc")
+                {
+                    <option value="desc" selected>Desc</option>
+                }
+                else
+                {
+                    <option value="desc">Desc</option>
+                }
+
+
+            </select>
+        </div>
+
+        <div class="col-md-1">
+            <input type="number" name="PageSize" value="@Model.PageSize" min="1" max="200" class="form-control" />
+
+            <input type="hidden" name="PageNo" value="1" />
+
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Filter</button>
+        </div>
+    </form>
+
+    <div class="table-responsive flex-grow-1 overflow-auto">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Login</th>
+                    <th>Nama</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Site</th>
+                    <th>Active</th>
+                    <th>Created</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Rows)
+                {
+                    <tr>
+                        <td>@r.AppUserId</td>
+                        <td>@r.WinLoginName</td>
+                        <td>@r.Nama</td>
+                        <td>@r.Email</td>
+                        <td>@r.idDept</td>
+                        <td>@r.Site</td>
+                        <td class="text-center">
+                            <div class="form-check m-0 d-flex justify-content-center">
+                                <input type="checkbox"
+                                       class="form-check-input position-static"
+                                       disabled
+                                       @(r.IsActive == true ? "checked" : null)
+                                       aria-label="Active" />
+                            </div>
+                        </td>
+                        <td>@r.DateCreated</td>
+                        <td>
+                            @* <a class="btn btn-sm btn-outline-primary" asp-page="./Editadd" asp-route-id="@r.AppUserId">Edit</a> *@
+                            <form method="post" asp-page-handler="GoEdit" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="token" value="@r.Token" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Edit</button>
+                            </form>
+                            @* <a class="btn btn-sm btn-outline-primary" asp-page="./Editadd" asp-route-token="@r.Token">Edit</a> *@
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @{
+        var totalPages = Math.Max(1, (int)Math.Ceiling((double)Model.Total / Model.PageSize));
+    }
+        <ul class="pagination">
+            <!-- Prev -->
+            <li class="page-item @(Model.PageNo <= 1 ? "disabled" : "")">
+                @if (Model.PageNo <= 1)
+                {
+                    <span class="page-link">Prev</span>
+                }
+                else
+                {
+                    <a class="page-link"
+                       asp-page="/AppUser/Index"
+                       asp-route-Q="@Model.Q"
+                       asp-route-IsActive="@(Model.IsActive)"
+                       asp-route-SortBy="@Model.SortBy"
+                       asp-route-SortDir="@Model.SortDir"
+                       asp-route-PageSize="@Model.PageSize"
+                       asp-route-PageNo="@(Model.PageNo - 1)">Prev</a>
+                }
+            </li>
+
+            <li class="page-item disabled">
+                <span class="page-link">Page @Model.PageNo / @totalPages</span>
+            </li>
+
+            <!-- Next -->
+            <li class="page-item @(Model.PageNo >= totalPages ? "disabled" : "")">
+                @if (Model.PageNo >= totalPages)
+                {
+                    <span class="page-link">Next</span>
+                }
+                else
+                {
+                    <a class="page-link"
+                       asp-page="/AppUser/Index"
+                       asp-route-Q="@Model.Q"
+                       asp-route-IsActive="@(Model.IsActive)"
+                       asp-route-SortBy="@Model.SortBy"
+                       asp-route-SortDir="@Model.SortDir"
+                       asp-route-PageSize="@Model.PageSize"
+                       asp-route-PageNo="@(Model.PageNo + 1)">Next</a>
+                }
+            </li>
+        </ul>
+
+
+
+</div>

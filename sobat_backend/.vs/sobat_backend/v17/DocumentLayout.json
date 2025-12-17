@@ -1,0 +1,124 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\dicky.afriansyah\\Documents\\Project\\Apk Sobat\\ACUM_Sobat_project_git\\sobat_backend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B03C931A-57F7-4970-B5AA-6A5787A6DCBB}|sobat_backend.csproj|c:\\users\\dicky.afriansyah\\documents\\project\\apk sobat\\acum_sobat_project_git\\sobat_backend\\data\\localdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B03C931A-57F7-4970-B5AA-6A5787A6DCBB}|sobat_backend.csproj|solutionrelative:data\\localdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B03C931A-57F7-4970-B5AA-6A5787A6DCBB}|sobat_backend.csproj|c:\\users\\dicky.afriansyah\\documents\\project\\apk sobat\\acum_sobat_project_git\\sobat_backend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B03C931A-57F7-4970-B5AA-6A5787A6DCBB}|sobat_backend.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B03C931A-57F7-4970-B5AA-6A5787A6DCBB}|sobat_backend.csproj|c:\\users\\dicky.afriansyah\\documents\\project\\apk sobat\\acum_sobat_project_git\\sobat_backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B03C931A-57F7-4970-B5AA-6A5787A6DCBB}|sobat_backend.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B03C931A-57F7-4970-B5AA-6A5787A6DCBB}|sobat_backend.csproj|c:\\users\\dicky.afriansyah\\documents\\project\\apk sobat\\acum_sobat_project_git\\sobat_backend\\controllers\\pointcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B03C931A-57F7-4970-B5AA-6A5787A6DCBB}|sobat_backend.csproj|solutionrelative:controllers\\pointcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B03C931A-57F7-4970-B5AA-6A5787A6DCBB}|sobat_backend.csproj|c:\\users\\dicky.afriansyah\\documents\\project\\apk sobat\\acum_sobat_project_git\\sobat_backend\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B03C931A-57F7-4970-B5AA-6A5787A6DCBB}|sobat_backend.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "LocalDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\dicky.afriansyah\\Documents\\Project\\Apk Sobat\\ACUM_Sobat_project_git\\sobat_backend\\Data\\LocalDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\LocalDbContext.cs",
+              "ToolTip": "C:\\Users\\dicky.afriansyah\\Documents\\Project\\Apk Sobat\\ACUM_Sobat_project_git\\sobat_backend\\Data\\LocalDbContext.cs",
+              "RelativeToolTip": "Data\\LocalDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T04:13:59.862Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\dicky.afriansyah\\Documents\\Project\\Apk Sobat\\ACUM_Sobat_project_git\\sobat_backend\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\dicky.afriansyah\\Documents\\Project\\Apk Sobat\\ACUM_Sobat_project_git\\sobat_backend\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-05T04:12:53.314Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\dicky.afriansyah\\Documents\\Project\\Apk Sobat\\ACUM_Sobat_project_git\\sobat_backend\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\dicky.afriansyah\\Documents\\Project\\Apk Sobat\\ACUM_Sobat_project_git\\sobat_backend\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T04:12:52.244Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PointController.cs",
+              "DocumentMoniker": "C:\\Users\\dicky.afriansyah\\Documents\\Project\\Apk Sobat\\ACUM_Sobat_project_git\\sobat_backend\\Controllers\\PointController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PointController.cs",
+              "ToolTip": "C:\\Users\\dicky.afriansyah\\Documents\\Project\\Apk Sobat\\ACUM_Sobat_project_git\\sobat_backend\\Controllers\\PointController.cs",
+              "RelativeToolTip": "Controllers\\PointController.cs",
+              "ViewState": "AgIAAKUCAAAAAAAAAAAUwI4CAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T01:13:08.054Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\dicky.afriansyah\\Documents\\Project\\Apk Sobat\\ACUM_Sobat_project_git\\sobat_backend\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\dicky.afriansyah\\Documents\\Project\\Apk Sobat\\ACUM_Sobat_project_git\\sobat_backend\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Controllers\\AuthController.cs",
+              "ViewState": "AgIAAIcCAAAAAAAAAAAtwIwCAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T01:05:28.275Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{936b24b7-e640-3186-98a7-24307bb298e0}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e3fb24c2-2e84-3146-a5f8-bc25bbc68f8a}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

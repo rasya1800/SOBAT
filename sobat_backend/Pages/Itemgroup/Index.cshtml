@@ -1,0 +1,149 @@
+﻿@page "/Itemgroup/Index"
+@model sobat_backend.Pages.Itemgroup.IndexModel
+@{
+    ViewData["Title"] = "Master Item Group";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Master Item Group</h2>
+      
+        <a class="btn btn-success" asp-page="./Editadd">+ Add</a>
+    </div>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-4">
+            <input name="Q" value="@Model.Q" class="form-control" placeholder="Cari group/name/prefix..." />
+        </div>
+        <div class="col-md-2">
+            <select name="IsActive" class="form-select">
+                <option value="">-- All Status --</option>
+                <option value="true" selected="@(Model.IsActive == true)">Active</option>
+                <option value="false" selected="@(Model.IsActive == false)">Inactive</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="SortBy" class="form-select">
+                <option value="lastupdate" selected="@(Model.SortBy == "lastupdate")">Last Update</option>
+                <option value="group" selected="@(Model.SortBy == "group")">Group</option>
+                <option value="name" selected="@(Model.SortBy == "name")">Name</option>
+                <option value="prefix" selected="@(Model.SortBy == "prefix")">Prefix</option>
+                <option value="prefixno" selected="@(Model.SortBy == "prefixno")">Prefix No</option>
+                <option value="id" selected="@(Model.SortBy == "id")">ID</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="SortDir" class="form-select">
+                <option value="asc" selected="@(Model.SortDir == "asc")">Asc</option>
+                <option value="desc" selected="@(Model.SortDir == "desc")">Desc</option>
+            </select>
+        </div>
+        <div class="col-md-1">
+            <input type="number" name="PageSize" value="@Model.PageSize" min="1" max="200" class="form-control" />
+        </div>
+        <div class="col-md-1">
+            <button class="btn btn-primary w-100" type="submit">Filter</button>
+        </div>
+    </form>
+
+    <div class="table-responsive flex-grow-1 overflow-auto">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th style="width:80px">No.</th>
+                    <th>Group</th>
+                    <th>Name Group</th>
+                    <th>Prefix</th>
+                    <th class="text-center">Active</th>
+                    <th>Create Date</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var no = (Model.PageNo - 1) * Model.PageSize + 1;
+                }
+                @foreach (var r in Model.Rows)
+                {
+                    <tr>
+                        <td>@no</td>
+                        <td>@r.GROUP_</td>
+                        <td>@r.NAME_GROUP</td>
+                        <td>@r.PREFIX</td>
+                        <td class="text-center">
+                            @if (r.ISACTIVE == true)
+                            {
+                                <input type="checkbox" class="form-check-input position-static" disabled checked="checked" />
+                            }
+                            else
+                            {
+                                <input type="checkbox" class="form-check-input position-static" disabled />
+                            }
+                        </td>
+                        <td>@r.CREATE_DATE</td>
+                        <td>
+                            @* <a class="btn btn-sm btn-outline-primary" asp-page="./Editadd" asp-route-id="@r.ID_">Edit</a> *@
+                            <form method="post" asp-page-handler="GoEdit" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="token" value="@r.Token" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Edit</button>
+                            </form>
+                        </td>
+                    </tr>
+                    no++;
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @{
+        var totalPages = Math.Max(1, (int)Math.Ceiling((double)Model.Total / Model.PageSize));
+    }
+    <ul class="pagination">
+        <!-- Prev -->
+        <li class="page-item @(Model.PageNo <= 1 ? "disabled" : "")">
+            @if (Model.PageNo <= 1)
+            {
+                <span class="page-link">Prev</span>
+            }
+            else
+            {
+                <a class="page-link"
+                   asp-page="/Itemgroup/Index"
+                   asp-route-Q="@Model.Q"
+                   asp-route-IsActive="@(Model.IsActive)"
+                   asp-route-SortBy="@Model.SortBy"
+                   asp-route-SortDir="@Model.SortDir"
+                   asp-route-PageSize="@Model.PageSize"
+                   asp-route-PageNo="@(Model.PageNo - 1)">Prev</a>
+            }
+        </li>
+
+        <li class="page-item disabled">
+            <span class="page-link">Page @Model.PageNo / @totalPages</span>
+        </li>
+
+        <!-- Next -->
+        <li class="page-item @(Model.PageNo >= totalPages ? "disabled" : "")">
+            @if (Model.PageNo >= totalPages)
+            {
+                <span class="page-link">Next</span>
+            }
+            else
+            {
+                <a class="page-link"
+                   asp-page="/Itemgroup/Index"
+                   asp-route-Q="@Model.Q"
+                   asp-route-IsActive="@(Model.IsActive)"
+                   asp-route-SortBy="@Model.SortBy"
+                   asp-route-SortDir="@Model.SortDir"
+                   asp-route-PageSize="@Model.PageSize"
+                   asp-route-PageNo="@(Model.PageNo + 1)">Next</a>
+            }
+        </li>
+    </ul>
+
+
+
+</div>

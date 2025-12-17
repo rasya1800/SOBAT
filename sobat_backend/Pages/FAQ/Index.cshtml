@@ -1,0 +1,91 @@
+﻿@page "/FAQ/Index"
+@model sobat_backend.Pages.FAQ.IndexModel
+@{
+    ViewData["Title"] = "FAQ";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+<h2 class="mb-3">FAQ</h2>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input name="Q" value="@Model.Q" class="form-control" placeholder="Cari pertanyaan/jawaban..." />
+    </div>
+    <div class="col-md-2 form-check d-flex align-items-center">
+        <input class="form-check-input me-2" type="checkbox" name="OnlyActive" value="true" @(Model.OnlyActive == true ? "checked" : "") />
+        <label class="form-check-label">Hanya yang aktif</label>
+    </div>
+    <div class="col-md-2">
+        <select name="PageSize" class="form-select">
+            @foreach (var s in new[]{10,20,50,100})
+            {
+                <option value="@s" selected="@(Model.PageSize==s)">@s / halaman</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-4 text-end">
+        <button class="btn btn-primary me-2" type="submit">Filter</button>
+        <a asp-page="./Editadd" class="btn btn-success">+ Tambah FAQ</a>
+    </div>
+</form>
+
+@if (Model.Rows.Count == 0)
+{
+    <div class="alert alert-info">Belum ada data.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th style="width:10%">No Urut</th>
+                    <th style="width:45%">Pertanyaan</th>
+                    <th style="width:35%">Jawaban (preview)</th>
+                    <th style="width:5%">Aktif</th>
+                    <th style="width:5%">Update</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var r in Model.Rows)
+            {
+                <tr>
+                    <td>@r.nourut</td>
+                    <td>@r.Question</td>
+                    <td>@r.AnswerPreview</td>
+                    <td>
+                        @if (r.IsActive) { <span class="badge bg-success">Aktif</span> }
+                        else { <span class="badge bg-secondary">Nonaktif</span> }
+                    </td>
+                    <td>@(r.LastUpdate?.ToString("yyyy-MM-dd HH:mm") ?? "-")</td>
+                    <td class="text-end">
+                        <form method="post" asp-page-handler="GoEdit" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="token" value="@r.Token" />
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Edit</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+        var totalPages = Math.Max(1, (int)Math.Ceiling((double)Model.Total / Model.PageSize));
+
+    <nav>
+        <ul class="pagination pagination-sm">
+            <li class="page-item @(Model.Page<=1 ? "disabled" : "")">
+                <a class="page-link" href="?Q=@Model.Q&OnlyActive=@Model.OnlyActive&PageSize=@Model.PageSize&Page=@(Model.Page-1)">« Prev</a>
+            </li>
+            <li class="page-item disabled">
+                <span class="page-link">Page @Model.Page / @totalPages</span>
+            </li>
+            <li class="page-item @(Model.Page>=totalPages ? "disabled" : "")">
+                <a class="page-link" href="?Q=@Model.Q&OnlyActive=@Model.OnlyActive&PageSize=@Model.PageSize&Page=@(Model.Page+1)">Next »</a>
+            </li>
+        </ul>
+    </nav>
+}
+</div>

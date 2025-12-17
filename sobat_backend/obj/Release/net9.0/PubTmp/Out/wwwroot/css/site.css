@@ -1,0 +1,226 @@
+﻿/* ===== Base & Reset ===== */
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width:768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem #fff, 0 0 0 0.25rem #258cfb;
+}
+
+/* Utilities */
+.box-3d {
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 6px 6px 12px #bebebe, -6px -6px 12px #fff;
+}
+
+.border-3d {
+    border: 2px solid #e6e9f0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 8px 8px 18px #e1e5ee, -6px -6px 14px #fff;
+}
+
+/* ===== Theme Vars ===== */
+:root {
+    --sb-primary: #12429A;
+    --sb-primary-700: #0f3881;
+    --sb-bg: #f5f7fb;
+    --sb-surface: #ffffff;
+    --sb-border: #e6e9f0;
+    --sb-text: #1f2937;
+    --nav-h: 56px; /* diisi dinamis dari JS */
+    --side-w: 260px; /* default width sidebar */
+}
+
+/* ===== Body & Topbar ===== */
+.sb-body {
+    background: var(--sb-bg);
+    color: var(--sb-text);
+}
+
+.sb-topbar {
+    background: var(--sb-primary);
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+/* ===== Layout ===== */
+.sb-layout {
+    min-height: 100vh;
+    padding-top: var(--nav-h);
+    display: flex;
+}
+
+.sb-content {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding-bottom: 64px;
+}
+/* ruang untuk footer */
+
+/* ===== Sidebar ===== */
+.sb-sidenav {
+    background: var(--sb-surface);
+    border-right: 1px solid var(--sb-border);
+    display: flex;
+    flex-direction: column;
+    width: var(--side-w);
+    transition: transform .2s ease, width .2s ease, left .2s ease;
+    will-change: transform, width, left;
+}
+
+.sb-sidenav-header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--sb-border);
+}
+
+.sb-logo {
+    width: 180px;
+    object-fit: contain;
+}
+
+.sb-title {
+    font-weight: 700;
+    letter-spacing: .2px;
+    color: var(--sb-primary);
+}
+
+.sb-sidenav-menu {
+    padding: .75rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.sb-section {
+    font-size: .75rem;
+    text-transform: uppercase;
+    color: #6b7280;
+    padding: .75rem .75rem .25rem;
+    font-weight: 700;
+}
+
+.sb-link {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .6rem .8rem;
+    border-radius: .6rem;
+    color: #374151;
+    text-decoration: none;
+    transition: all .15s ease;
+}
+
+    .sb-link:hover {
+        background: #eef2ff;
+        color: var(--sb-primary);
+    }
+
+    .sb-link.active {
+        background: var(--sb-primary);
+        color: #fff;
+    }
+
+.sb-sidenav-footer {
+    border-top: 1px solid var(--sb-border);
+    padding: .75rem 1rem;
+    color: #6b7280;
+}
+
+/* ===== Responsive / Collapse ===== */
+/* Desktop (>=992px): default terlihat; collapsed => sembunyi & ruang nol */
+@media (min-width:992px) {
+    .sb-sidenav {
+        position: sticky;
+        top: var(--nav-h);
+        height: calc(100vh - var(--nav-h));
+        left: 0;
+        transform: translateX(0);
+        overflow: hidden;
+    }
+
+    body.sb-sidenav-collapsed .sb-sidenav {
+        transform: translateX(calc(-1 * var(--side-w)));
+        width: 0;
+        border-right: none;
+    }
+}
+
+/* Mobile (<992px): default tersembunyi; collapsed => tampil */
+@media (max-width:991.98px) {
+    .sb-sidenav {
+        position: fixed;
+        top: var(--nav-h);
+        bottom: 0;
+        left: 0;
+        z-index: 1030;
+        height: auto;
+        box-shadow: 0 8px 24px rgba(0,0,0,.15);
+        transform: translateX(calc(-1 * var(--side-w)));
+    }
+
+    body.sb-sidenav-collapsed .sb-sidenav {
+        transform: translateX(0);
+    }
+}
+
+/* ===== Footer fixed, mengikuti lebar sidebar di desktop ===== */
+.sb-footer {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    z-index: 900;
+    left: var(--side-w); /* sejajar setelah sidebar */
+    background: var(--sb-surface);
+    border-top: 1px solid var(--sb-border);
+    font-size: .85rem;
+    color: #6c757d;
+}
+/* Saat collapsed atau di mobile: footer melebar full */
+body.sb-sidenav-collapsed .sb-footer {
+    left: 0;
+}
+
+@media (max-width:991.98px) {
+    .sb-footer {
+        left: 0;
+    }
+}
+
+/* ===== Compact Sidebar ala Jira ===== */
+.sb-sidenav-compact {
+    --side-w: 240px;
+}
+    /* override var lebar sidebar */
+    .sb-sidenav-compact .sb-section {
+        font-size: .65rem;
+        padding: .2rem .2rem .25rem;
+        letter-spacing: .5px;
+    }
+
+    .sb-sidenav-compact .sb-link {
+        font-size: .75rem;
+        padding: .3rem .4rem;
+        gap: .35rem;
+        border-radius: .3rem;
+    }
+
+        .sb-sidenav-compact .sb-link i {
+            font-size: 1rem;
+        }

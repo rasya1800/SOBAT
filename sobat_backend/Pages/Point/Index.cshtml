@@ -1,0 +1,175 @@
+﻿@page "/Point/Index"
+@model sobat_backend.Pages.Point.IndexModel
+@{
+    ViewData["Title"] = "Master Point (View)";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Master Point</h2>
+    </div>
+
+    <!-- FILTER (POST, no querystring) -->
+    <form method="post" asp-page-handler="Filter" class="row g-2 mb-3">
+        @Html.AntiForgeryToken()
+
+        <div class="col-md-3">
+            <input name="Q" value="@Model.Q" class="form-control" placeholder="Cari code/type/hadiah..." />
+        </div>
+
+        <div class="col-md-2">
+            <select name="Status" class="form-select">
+                <option value="">-- Status --</option>
+                <option value="true" selected="@(Model.Status == true)">Aktif</option>
+                <option value="false" selected="@(Model.Status == false)">Nonaktif</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <select name="StatusApi" class="form-select">
+                <option value="">-- Status API --</option>
+                <option value="true" selected="@(Model.StatusApi == true)">Aktif</option>
+                <option value="false" selected="@(Model.StatusApi == false)">Nonaktif</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <select name="SortBy" class="form-select">
+                <option value="lastupdate" selected="@(Model.SortBy == "lastupdate")">Last Update</option>
+                <option value="code" selected="@(Model.SortBy == "code")">Code</option>
+                <option value="type" selected="@(Model.SortBy == "type")">Type</option>
+                <option value="point" selected="@(Model.SortBy == "point")">Point</option>
+                <option value="nilai" selected="@(Model.SortBy == "nilai")">Nilai</option>
+                <option value="id" selected="@(Model.SortBy == "id")">ID</option>
+            </select>
+        </div>
+
+        <div class="col-md-1">
+            <select name="SortDir" class="form-select">
+                <option value="asc" selected="@(Model.SortDir == "asc")">Asc</option>
+                <option value="desc" selected="@(Model.SortDir == "desc")">Desc</option>
+            </select>
+        </div>
+
+        <div class="col-md-1">
+            <input type="number" name="PageSize" value="@Model.PageSize" min="1" max="200" class="form-control" />
+            <input type="hidden" name="Page" value="1" /> <!-- reset page saat filter -->
+        </div>
+
+        <div class="col-md-1">
+            <button class="btn btn-primary w-100" type="submit">Filter</button>
+        </div>
+    </form>
+
+    <!-- TABEL -->
+    <div class="table-responsive flex-grow-1 overflow-auto">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th style="width:80px">No.</th>
+                    <th>ID</th>
+                    <th>Code</th>
+                    <th>Type</th>
+                    <th class="text-end">Point</th>
+                    <th class="text-end">Nilai</th>
+                    <th class="text-end">Display Point</th>
+                    <th>Hadiah</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-center">Status API</th>
+                    <th>Cek Terpakai</th>
+                    <th>Last Update</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var no = (Model.Page - 1) * Model.PageSize + 1;
+                }
+                @foreach (var r in Model.Rows)
+                {
+                    <tr>
+                        <td>@no</td>
+                        <td>@r.ID_</td>
+                        <td>@r.CODE_</td>
+                        <td>@r.TYPE_</td>
+                        <td class="text-end">@r.POINT</td>
+                        <td class="text-end">@r.NILAI_POINT</td>
+                        <td class="text-end">@r.DISPLAY_POINT</td>
+                        <td>@r.HADIAH</td>
+                        <td class="text-center">
+                            <input type="checkbox" class="form-check-input position-static" disabled @(r.STATUS == true ? "checked" : null) />
+                        </td>
+                        <td class="text-center">
+                            <input type="checkbox" class="form-check-input position-static" disabled @(r.STATUS_API == true ? "checked" : null) />
+                        </td>
+                        <td>@r.CEK_TERPAKAI</td>
+                        <td>@(r.LASTUPDATE?.ToString("yyyy-MM-dd HH:mm"))</td>
+                        <td>
+                            <form method="post" asp-page-handler="GoEdit" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="token" value="@Model.ProtectId(r.ID_)" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Edit</button>
+                            </form>
+                        </td>
+                    </tr>
+                    no++;
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PAGINATION (POST) -->
+    @if (Model.Total > Model.PageSize)
+    {
+        var totalPages = Model.TotalPages;
+        <nav class="mt-2">
+            <ul class="pagination">
+                <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                    @if (Model.Page <= 1)
+                    {
+                        <span class="page-link">Prev</span>
+                    }
+                    else
+                    {
+                        <form method="post" asp-page-handler="GoPage" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <!-- kirim state filter supaya tidak hilang -->
+                            <input type="hidden" name="Q" value="@Model.Q" />
+                            <input type="hidden" name="Status" value="@(Model.Status?.ToString().ToLower())" />
+                            <input type="hidden" name="StatusApi" value="@(Model.StatusApi?.ToString().ToLower())" />
+                            <input type="hidden" name="SortBy" value="@Model.SortBy" />
+                            <input type="hidden" name="SortDir" value="@Model.SortDir" />
+                            <input type="hidden" name="PageSize" value="@Model.PageSize" />
+                            <button class="page-link" name="newPage" value="@(Model.Page - 1)" type="submit">Prev</button>
+                        </form>
+                    }
+                </li>
+
+                <li class="page-item disabled">
+                    <span class="page-link">Page @Model.Page / @totalPages</span>
+                </li>
+
+                <li class="page-item @(Model.Page >= totalPages ? "disabled" : "")">
+                    @if (Model.Page >= totalPages)
+                    {
+                        <span class="page-link">Next</span>
+                    }
+                    else
+                    {
+                        <form method="post" asp-page-handler="GoPage" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="Q" value="@Model.Q" />
+                            <input type="hidden" name="Status" value="@(Model.Status?.ToString().ToLower())" />
+                            <input type="hidden" name="StatusApi" value="@(Model.StatusApi?.ToString().ToLower())" />
+                            <input type="hidden" name="SortBy" value="@Model.SortBy" />
+                            <input type="hidden" name="SortDir" value="@Model.SortDir" />
+                            <input type="hidden" name="PageSize" value="@Model.PageSize" />
+                            <button class="page-link" name="newPage" value="@(Model.Page + 1)" type="submit">Next</button>
+                        </form>
+                    }
+                </li>
+            </ul>
+        </nav>
+    }
+</div>

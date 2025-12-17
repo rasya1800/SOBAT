@@ -1,0 +1,138 @@
+﻿@page "/Vouchers/Generate"
+@model sobat_backend.Pages.Voucher.GenerateModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Generate Voucher";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+    <h2 class="mb-3">Generate Voucher</h2>
+
+
+    <form method="post" class="d-flex flex-column gap-4" id="genForm">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+
+        <input type="hidden" id="HiddenGroupId" name="SelectedGroupId" />
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <label class="form-label fw-semibold">Group</label>
+                <select class="form-select" id="selGroup" required>
+                    <option value="">Group</option>
+                </select>
+            </div>
+
+            <div class="col-lg-6">
+                <label class="form-label fw-semibold">Product</label>
+                <select class="form-select" id="selProduct" required disabled>
+                    <option value="">Product</option>
+                </select>
+            </div>
+
+            <div class="col-lg-6">
+                <label class="form-label fw-semibold">Quantity</label>
+                <input asp-for="Quantity" type="number" class="form-control" id="inpQty"
+                       min="1" max="100000" required />
+                <span class="text-danger" asp-validation-for="Quantity"></span>
+            </div>
+
+            <div class="col-lg-6">
+                <label class="form-label fw-semibold">Point</label>
+                <input asp-for="Point" type="number" class="form-control" id="inpPoint"
+                       min="1" max="100000" required />
+                <span class="text-danger" asp-validation-for="Point"></span>
+            </div>
+
+            <div class="col-lg-6">
+                <label class="form-label fw-semibold">Prefix</label>
+                <input type="text" class="form-control" id="inpPrefix" readonly />
+            </div>
+
+          @*   <div class="col-lg-6">
+                <label class="form-label fw-semibold">User Create (ID)</label>
+                <input type="number" class="form-control" name="UserCreate" id="inpUser" min="0" value="0" />
+            </div> *@
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a asp-page="/Voucher/Index" class="btn btn-dark">Go Back</a>
+            <button type="submit" class="btn btn-success">Create</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        // data dari server: { id, nameGroup, group_, prefixDisplay }
+        const data = @Html.Raw(Model.ItemGroupsJson);
+
+        const selGroup   = document.getElementById('selGroup');
+        const selProduct = document.getElementById('selProduct');
+        const inpPrefix  = document.getElementById('inpPrefix');
+        const hidGroupId = document.getElementById('HiddenGroupId');
+
+        // isi dropdown Group (distinct NAME_GROUP)
+        const nameGroups = [...new Set(data.map(d => d.nameGroup))].sort();
+        for (const g of nameGroups) {
+            const opt = document.createElement('option');
+            opt.value = g; opt.textContent = g;
+            selGroup.appendChild(opt);
+        }
+
+        selGroup.addEventListener('change', () => {
+            selProduct.innerHTML = '<option value="">Product</option>';
+            selProduct.disabled = true;
+            inpPrefix.value = '';
+            hidGroupId.value = '';
+
+            const g = selGroup.value;
+            if (!g) return;
+
+            // product = distinct GROUP_ utk NAME_GROUP terpilih
+            const products = [...new Set(
+                data.filter(d => d.nameGroup === g).map(d => d.group_)
+            )].sort();
+
+            for (const p of products) {
+                const opt = document.createElement('option');
+                opt.value = p; opt.textContent = p;
+                selProduct.appendChild(opt);
+            }
+            selProduct.disabled = false;
+        });
+
+        selProduct.addEventListener('change', () => {
+            inpPrefix.value = '';
+            hidGroupId.value = '';
+
+            const g = selGroup.value;
+            const p = selProduct.value;
+            if (!g || !p) return;
+
+            // cari baris item group yg match (harus unik)
+            const rows = data.filter(d => d.nameGroup === g && d.group_ === p);
+            if (rows.length) {
+                // ambil prefix dari row pertama (diasumsikan satu prefix per pasangan)
+                inpPrefix.value = rows[0].prefixDisplay || '';
+                hidGroupId.value = rows[0].id;
+            }
+        });
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // tambahan UX: cegah submit kalau > 100000
+        const qty = document.getElementById('inpQty');
+        document.getElementById('genForm').addEventListener('submit', e => {
+          const v = parseInt(qty.value || '0', 10);
+          if (v > 100000) {
+            e.preventDefault();
+            qty.setCustomValidity('Quantity maksimal 100rb.');
+            qty.reportValidity();
+            setTimeout(() => qty.setCustomValidity(''), 2000);
+          }
+        });
+    </script>
+}
+}

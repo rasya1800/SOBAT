@@ -1,0 +1,86 @@
+﻿@page "/Katalog/Editadd"
+@model sobat_backend.Pages.Katalog.EditaddModel
+@{
+    var isCreate = Model.Input.Id == 0;
+    ViewData["Title"] = isCreate ? "Add Product" : "Edit Product";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+    <h2 class="mb-3">@ViewData["Title"]</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Input.Id" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Input.NameProduct" class="form-label"></label>
+                <input asp-for="Input.NameProduct" class="form-control" />
+                <span class="text-danger" asp-validation-for="Input.NameProduct"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Input.LinkProduct" class="form-label"></label>
+                <input asp-for="Input.LinkProduct" class="form-control" />
+            </div>
+
+            <div class="col-md-8">
+                <label asp-for="Input.Description" class="form-label"></label>
+                <textarea asp-for="Input.Description" id="Input_Description" class="form-control"></textarea>
+                <span class="text-danger" asp-validation-for="Input.Description"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Image</label>
+                @if (!string.IsNullOrEmpty(Model.ImagePreviewDataUrl))
+                {
+                    <div class="mb-2">
+                        <img src="@Model.ImagePreviewDataUrl" class="img-thumbnail" style="max-height:160px" />
+                    </div>
+                }
+                <input type="file" class="form-control" name="ImageFile" accept="image/*" />
+                <div class="form-check mt-2">
+                    <input type="checkbox" class="form-check-input" id="RemoveImage" name="RemoveImage" value="true" />
+                    <label class="form-check-label" for="RemoveImage">Remove current image</label>
+                </div>
+            </div>
+
+            <div class="col-md-4 d-flex align-items-end">
+                <div class="form-check">
+                    <input asp-for="Input.Status" class="form-check-input" />
+                    <label asp-for="Input.Status" class="form-check-label">Active</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a asp-page="./Index" class="btn btn-outline-secondary">Back</a>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/ckeditor.js" /></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            ClassicEditor.create(document.querySelector('#Input_Description'), {
+                toolbar: {
+                    items: [
+                        'heading','|','bold','italic','underline','strikethrough','link',
+                        'bulletedList','numberedList','blockQuote','insertTable','outdent','indent',
+                        '|','undo','redo'
+                    ]
+                },
+                table: { contentToolbar: ['tableColumn','tableRow','mergeTableCells'] },
+                link: { decorators: { addTargetToExternalLinks: true } }
+            }).then(editor => {
+                const form = document.querySelector('form');
+                form.addEventListener('submit', () => {
+                    document.getElementById('Input_Description').value = editor.getData();
+                });
+            }).catch(console.error);
+        });
+    </script>
+}

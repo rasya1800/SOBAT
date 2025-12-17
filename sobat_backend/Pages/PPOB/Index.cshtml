@@ -1,0 +1,348 @@
+﻿@page "/PPOB/Index"
+@model sobat_backend.Pages.PPOB.IndexModel
+@{
+    ViewData["Title"] = "Outstanding PPOB";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="mb-0">Outstanding PPOB</h2>
+
+    </div>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-3">
+            <input name="Q" value="@Model.Q" class="form-control" placeholder="Cari No Trx / Customer / Hadiah..." />
+        </div>
+        <div class="col-md-2">
+            <select name="Status" class="form-select">
+                <option value="">Semua Status</option>
+                <option value="Pending" selected="@(Model.Status == "Pending")">Pending</option>
+                <option value="Sukses" selected="@(Model.Status == "Sukses")">Success</option>
+                <option value="Fail" selected="@(Model.Status == "Fail")">Fail</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input type="date" name="DateFrom" value="@(Model.DateFrom?.ToString("yyyy-MM-dd"))" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <input type="date" name="DateTo" value="@(Model.DateTo?.ToString("yyyy-MM-dd"))" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <select name="PageSize" class="form-select">
+                @foreach (var s in new[] { 10, 20, 30, 50, 100, 200 })
+                {
+                    <option value="@s" selected="@(Model.PageSize == s)">@s</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-1">
+            <button class="btn btn-primary w-100" type="submit">Filter</button>
+        </div>
+    </form>
+
+    @if (TempData["Message"] is string msg)
+    {
+        <div class="alert alert-info py-2">@msg</div>
+    }
+
+
+    <form id="tableForm" method="post" asp-page-handler="Fail">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="page" value="@Model.Page" />
+        <input type="hidden" name="pageSize" value="@Model.PageSize" />
+
+        <div class="d-flex align-items-center mb-2">
+            <a href="javascript:void(0)" id="selectAll" class="small me-2">Select All</a>    
+            <button type="submit" id="btnFail" formaction="/PPOB/Index?handler=Fail" class="btn btn-danger ms-auto me-2" disabled>Fail Selected</button>
+            <button type="submit" id="btnSuccess" formaction="/PPOB/Index?handler=Success" class="btn btn-success" disabled>Success Selected</button>
+
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width:50px" class="text-center">Select</th>
+                        <th style="width:110px">No. Transaksi</th>
+                        <th style="width:130px">Tanggal Transaksi</th>
+                        <th>Nama Customer</th>
+                        <th style="width:90px" class="text-end">Point</th>
+                        <th style="width:140px">Hadiah</th>
+                        <th style="width:90px" class="text-center">Status</th>
+                        <th style="width:120px">UserUpdate</th>
+                        <th style="width:140px">LastUpdate</th>
+                        <th style="width:100px" class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.Rows)
+                    {
+                        <tr>
+                            <td class="text-center">
+                                @if (r.Status == "Pending")
+                                {
+                                    <input type="checkbox" class="row-check form-check-input" name="selectedIds" value="@r.TrxId" />
+                                }
+                            </td>
+                            <td style="font-size:8">@r.DocNo</td>
+                            <td>@(r.Tanggal?.ToString("dd/MM/yy"))</td>
+                            <td>@r.CustomerName</td>
+                            <td class="text-end">@r.Point</td>
+                            <td>@r.Hadiah</td>
+                            <td class="text-center">@r.Status</td>
+                            <td>@r.UserUpdate</td>
+                            <td>@(r.LastUpdate?.ToString("dd/MM/yy HH:mm"))</td>
+                            <td class="text-center">
+                                @if (r.Status == "Pending")
+                                {
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-primary btn-check-status"
+                                            data-docno="@r.DocNo">
+                                        🔍 Check
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-warning btn-push-notif"
+                                            data-docno="@r.DocNo"
+                                            data-custid="@r.CustomerId">
+                                        🔔 Push
+                                    </button>
+                                }
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </form>
+
+    @{
+        var totalPages = Math.Max(1, (int)Math.Ceiling((double)Model.Total / Model.PageSize));
+        var q = System.Net.WebUtility.UrlEncode(Model.Q ?? "");
+        var status = System.Net.WebUtility.UrlEncode(Model.Status ?? "");
+        var df = Model.DateFrom?.ToString("yyyy-MM-dd") ?? "";
+        var dt = Model.DateTo?.ToString("yyyy-MM-dd") ?? "";
+
+        string url(int page) =>
+        $"/PPOB/Index?Page={page}&PageSize={Model.PageSize}&Q={q}&Status={status}&DateFrom={df}&DateTo={dt}";
+    }
+
+    @if (Model.Total > Model.PageSize)
+    {
+        <nav class="mt-2">
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item @(Model.Page > 1 ? "" : "disabled")">
+                    <a class="page-link" href="@(Model.Page > 1 ? url(1) : "#")">&laquo; first</a>
+                </li>
+                <li class="page-item @(Model.Page > 1 ? "" : "disabled")">
+                    <a class="page-link" href="@(Model.Page > 1 ? url(Model.Page - 1) : "#")">previous</a>
+                </li>
+
+                @{
+                    var start = Math.Max(1, Model.Page - 3);
+                    var end = Math.Min(totalPages, start + 6);
+                    for (var i = start; i <= end; i++)
+                    {
+                        <li class="page-item @(i == Model.Page ? "active" : "")">
+                            <a class="page-link" href="@url(i)">@i</a>
+                        </li>
+                    }
+                }
+
+                <li class="page-item @(Model.Page < totalPages ? "" : "disabled")">
+                    <a class="page-link" href="@(Model.Page<totalPages? url(Model.Page + 1) : "#")">next</a>
+                </li>
+                <li class="page-item @(Model.Page < totalPages ? "" : "disabled")">
+                    <a class="page-link" href="@(Model.Page<totalPages? url(totalPages) : "#")">last &raquo;</a>
+                </li>
+            </ul>
+        </nav>
+    }
+
+
+</div>
+
+<!-- Modal hasil cek status -->
+<div class="modal fade" id="statusModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Hasil Cek Status PPOB</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <pre id="statusResult" class="small text-break"></pre>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal Push Notifikasi -->
+<div class="modal fade" id="notifModal" tabindex="-1">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Kirim Push Notifikasi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="notifDocNo" />
+                <input type="hidden" id="notifCustId" />
+                <input type="hidden" id="notifCustName" />
+
+                <div class="mb-3">
+                    <label class="form-label">Judul</label>
+                    <input type="text" id="notifTitle" class="form-control" value="Info Transaksi PPOB" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Isi Pesan</label>
+                    <textarea id="notifBody" class="form-control" rows="3">Transaksi Anda telah diperbarui.</textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button id="btnSendNotif" class="btn btn-success">Kirim Notifikasi</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    <script>
+        document.addEventListener('click', async function (e) {
+            const btn = e.target.closest('.btn-check-status');
+            if (!btn) return;
+
+            const docNo = btn.dataset.docno;
+            const modal = new bootstrap.Modal(document.getElementById('statusModal'));
+            const resultBox = document.getElementById('statusResult');
+            resultBox.textContent = '🔄 Memeriksa status transaksi...';
+            modal.show();
+
+            try {
+                const resp = await fetch(`/PPOB/Index?handler=CheckStatus&docNo=${encodeURIComponent(docNo)}`);
+                const data = await resp.json();
+
+                // tampilkan JSON cantik di <pre>
+                resultBox.textContent = JSON.stringify(data, null, 2);
+
+                // tampilkan notifikasi alert di atas tabel jika success
+                if (data?.isSuccess === true) {
+                    const alert = document.createElement('div');
+                    alert.className = 'alert alert-success mt-3';
+                    alert.textContent = `✅ Transaksi ${docNo} berhasil (${data.response?.message ?? 'Success'})`;
+                    document.querySelector('.bg-white').prepend(alert);
+                    setTimeout(() => alert.remove(), 5000);
+                }
+                else if (data?.isSuccess === false) {
+                    const alert = document.createElement('div');
+                    alert.className = 'alert alert-danger mt-3';
+                    alert.textContent = `❌ Transaksi ${docNo} gagal (${data.response?.message ?? 'Fail'})`;
+                    document.querySelector('.bg-white').prepend(alert);
+                    setTimeout(() => alert.remove(), 5000);
+                }
+            } catch (err) {
+                resultBox.textContent = `❌ Error: ${err}`;
+            }
+        });
+    </script>
+    <script>
+        // ketika klik tombol 🔔 Push
+        document.addEventListener('click', function (e) {
+            const btn = e.target.closest('.btn-push-notif');
+            if (!btn) return;
+
+            // isi data ke modal
+            document.getElementById('notifDocNo').value = btn.dataset.docno;
+            document.getElementById('notifCustId').value = btn.dataset.custid;
+            document.getElementById('notifCustName').value = btn.dataset.custname;
+
+            const modal = new bootstrap.Modal(document.getElementById('notifModal'));
+            modal.show();
+        });
+
+        // kirim request push notif
+        document.getElementById('btnSendNotif').addEventListener('click', async function () {
+            const docNo = document.getElementById('notifDocNo').value;
+            const custId = document.getElementById('notifCustId').value;
+            const custName = document.getElementById('notifCustName').value;
+            const title = document.getElementById('notifTitle').value.trim();
+            const body = document.getElementById('notifBody').value.trim();
+
+            const payload = {
+                customerId: parseInt(custId),
+                title: title,
+                body: body,
+                data: {
+                    additionalProp1: `DocNo: ${docNo}`,
+                    additionalProp2: `Customer: ${custName}`,
+                    additionalProp3: new Date().toISOString()
+                }
+            };
+
+            try {
+                const baseUrl = window.location.origin; // otomatis https://acum.unichemindo.com
+                const resp = await fetch('https://acum-sobat-dev.azurewebsites.net/api/Points/send_notification', {
+                // const resp = await fetch('http://192.168.16.50:5106/api/Points/send_notification', {
+                method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await resp.json();
+                const alert = document.createElement('div');
+                alert.className = `alert ${data.success ? 'alert-success' : 'alert-danger'} mt-3`;
+                alert.textContent = data.message ?? (data.success ? '✅ Notifikasi berhasil dikirim.' : '❌ Gagal kirim notifikasi.');
+                document.querySelector('.bg-white').prepend(alert);
+                setTimeout(() => alert.remove(), 5000);
+
+                bootstrap.Modal.getInstance(document.getElementById('notifModal')).hide();
+            } catch (err) {
+                alert('⚠️ Terjadi kesalahan: ' + err.message);
+            }
+        });
+    </script>
+
+
+    <script>
+        // select all toggle
+        const selectAll = document.getElementById('selectAll');
+        const checks = () => Array.from(document.querySelectorAll('.row-check'));
+        const btnFail = document.getElementById('btnFail');
+        const btnSuccess = document.getElementById('btnSuccess');
+
+
+        function refreshButtonState() {
+            const anyChecked = checks().filter(c => c.checked).length > 0;
+            btnFail.disabled = !anyChecked;
+            btnSuccess.disabled = !anyChecked;
+        }
+
+        selectAll.addEventListener('click', function () {
+            const list = checks();
+            const allChecked = list.every(c => c.checked);
+            list.forEach(c => c.checked = !allChecked);
+            refreshButtonState();
+        });
+
+        document.addEventListener('change', function (e) {
+            if (e.target && e.target.classList.contains('row-check')) {
+                refreshButtonState();
+            }
+        });
+
+        // initial
+        refreshButtonState();
+    </script>
+}

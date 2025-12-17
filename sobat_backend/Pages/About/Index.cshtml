@@ -1,0 +1,68 @@
+﻿@page "/About/Index"
+@model sobat_backend.Pages.About.IndexModel
+@{
+    ViewData["Title"] = "About Us";
+}
+
+
+@if (TempData["Message"] is string msg)
+{
+    <div class="alert alert-success">@msg</div>
+}
+
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+
+    <h2 class="mb-3">@ViewData["Title"]</h2>
+
+<form method="post" class="d-flex flex-column gap-3">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Input.Id" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Input.AboutDesc">Konten (bisa HTML)</label>
+        <textarea asp-for="Input.AboutDesc" class="form-control" id="Input_AboutDesc" rows="12"></textarea>
+        <span class="form-text">Isi dengan teks/HTML. Ditampilkan di aplikasi.</span>
+        <span class="text-danger" asp-validation-for="Input.AboutDesc"></span>
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <small class="text-muted">
+            Last update: @(Model.LastUpdate?.ToString("yyyy-MM-dd HH:mm") ?? "-")
+        </small>
+        <button class="btn btn-primary">Simpan</button>
+    </div>
+</form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <!-- CKEditor 5 Classic (CDN) -->
+    <script src="~/js/ckeditor.js" /></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const el = document.getElementById('Input_AboutDesc');
+            if (!el) return;
+            ClassicEditor.create(el, {
+                toolbar: {
+                    items: [
+                        'heading','|','bold','italic','underline','strikethrough','link',
+                        'bulletedList','numberedList','blockQuote','insertTable','outdent','indent',
+                        '|','undo','redo'
+                    ]
+                },
+                table: { contentToolbar: ['tableColumn','tableRow','mergeTableCells'] },
+                link:  { decorators: { addTargetToExternalLinks: true } }
+            }).then(editor => {
+                const form = el.closest('form');
+                form.addEventListener('submit', () => {
+                    if (typeof editor.updateSourceElement === 'function') editor.updateSourceElement();
+                    el.value = editor.getData();
+                });
+                window.aboutEditor = editor;
+            }).catch(console.error);
+        });
+    </script>
+}

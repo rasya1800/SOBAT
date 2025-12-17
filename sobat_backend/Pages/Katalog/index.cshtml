@@ -1,0 +1,129 @@
+﻿@page "/Katalog/Index"
+@model sobat_backend.Pages.Katalog.IndexModel
+@{
+    ViewData["Title"] = "Katalog";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Katalog</h2>
+        <a class="btn btn-success" asp-page="./Editadd">+ Add Product</a>
+    </div>
+
+    <!-- Filter Form -->
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-3">
+            <input name="Q" value="@Model.Q" class="form-control" placeholder="Search product name / link / description..." />
+        </div>
+
+        <div class="col-md-2">
+            <select name="Status" class="form-select">
+                <option value="" selected="@(Model.Status is null)">-- All Status --</option>
+                <option value="true" selected="@(Model.Status == true)">Active</option>
+                <option value="false" selected="@(Model.Status == false)">Inactive</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <select name="SortBy" class="form-select">
+                <option value="lastupdate" selected="@(Model.SortBy == "lastupdate")">Last Update</option>
+                <option value="name" selected="@(Model.SortBy == "name")">Name</option>
+                <option value="status" selected="@(Model.SortBy == "status")">Status</option>
+                <option value="id" selected="@(Model.SortBy == "id")">ID</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <select name="SortDir" class="form-select">
+                <option value="asc" selected="@(Model.SortDir == "asc")">Asc</option>
+                <option value="desc" selected="@(Model.SortDir == "desc")">Desc</option>
+            </select>
+        </div>
+
+        <div class="col-md-1">
+            <input type="number" name="PageSize" value="@Model.PageSize" min="1" max="200" class="form-control" />
+            <input type="hidden" name="PageNo" value="1" />
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Filter</button>
+        </div>
+    </form>
+
+    <!-- Table -->
+    <div class="table-responsive flex-grow-1 overflow-auto">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Link</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Last Update</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Rows)
+                {
+                    <tr>
+                        <td>@r.Id</td>
+                        <td>@r.Name</td>
+                        <td>@r.Link</td>
+                        <td>
+                            @(string.IsNullOrWhiteSpace(r.Description)
+                                                    ? "-"
+                                                    : (r.Description.Length > 100
+                                                    ? r.Description.Substring(0, 100) + "..."
+                                                    : r.Description))
+                        </td>
+                        <td class="text-center">
+                            <div class="form-check d-flex justify-content-center m-0">
+                                <input type="checkbox" class="form-check-input position-static" disabled @(r.Status ? "checked" : null) />
+                            </div>
+                        </td>
+                        <td>@r.LastUpdate?.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            <form method="post" asp-page-handler="GoEdit" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="token" value="@r.Token" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Edit</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    @{
+        var totalPages = Math.Max(1, (int)Math.Ceiling((double)Model.Total / Model.PageSize));
+    }
+    <ul class="pagination mt-3">
+        <li class="page-item @(Model.PageNo <= 1 ? "disabled" : "")">
+            <a class="page-link"
+               asp-route-Q="@Model.Q"
+               asp-route-Status="@Model.Status"
+               asp-route-SortBy="@Model.SortBy"
+               asp-route-SortDir="@Model.SortDir"
+               asp-route-PageSize="@Model.PageSize"
+               asp-route-PageNo="@(Model.PageNo - 1)">Prev</a>
+        </li>
+
+        <li class="page-item disabled">
+            <span class="page-link">Page @Model.PageNo / @totalPages</span>
+        </li>
+
+        <li class="page-item @(Model.PageNo >= totalPages ? "disabled" : "")">
+            <a class="page-link"
+               asp-route-Q="@Model.Q"
+               asp-route-Status="@Model.Status"
+               asp-route-SortBy="@Model.SortBy"
+               asp-route-SortDir="@Model.SortDir"
+               asp-route-PageSize="@Model.PageSize"
+               asp-route-PageNo="@(Model.PageNo + 1)">Next</a>
+        </li>
+    </ul>
+</div>

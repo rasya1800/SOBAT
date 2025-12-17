@@ -1,0 +1,74 @@
+﻿@page "/Vouchers/Export/{idGenerate}"
+@model sobat_backend.Pages.Vouchers.ExportModel
+@{
+    ViewData["Title"] = "Export Voucher";
+}
+
+
+<link rel="stylesheet" href="~/css/1.13.8/dataTables.bootstrap5.min.css" asp-append-version="true" />
+<script src="~/css/1.13.8/jquery-3.7.1.min.js" /></script>
+<script src="~/css/1.13.8/jquery.dataTables.min.js" /></script>
+<script src="~/css/1.13.8/dataTables.bootstrap5.min.js" /></script>
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+
+
+    <div class="d-flex align-items-center gap-2 mb-2">
+        <a class="btn btn-outline-secondary" asp-page="/Voucher/Index">Go Back</a>
+    </div>
+
+
+    <h2 class="mb-3">Export Voucher</h2>
+
+    <p class="mb-1"><strong>Generate ID:</strong> @Model.IdGenerate</p> 
+    <p>Data Voucher yang ditampilkan hanya 50 dari @Model.Totalallvoucher, untuk data yang lebih dari 50 row disarakan untuk diexport : </p>
+
+    <div class="d-flex align-items-center gap-2 mb-2">
+        <a class="btn btn-primary ms-auto" href="@Url.Page(null, "Download", new { idGenerate = Model.IdGenerate })">
+            Unduh CSV
+        </a>
+    </div>
+
+
+    <div class="table-responsive">
+        <table id="tblExport" class="table table-sm table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th style="width:180px">Generate ID</th>
+                    <th>Voucher Code</th>
+                    <th style="width:90px" class="text-center">isUsed</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Rows)
+                {
+                    <tr>
+                        <td>@r.IdGenerate</td>
+                        <td>@r.Code</td>
+                        <td class="text-center">
+                            <input type="checkbox" class="form-check-input position-static" disabled @(r.IsUsed ? "checked" : "") />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+
+</div>
+
+@section Scripts {
+
+
+    <script>
+        $(function(){
+          $('#tblExport').DataTable({
+            paging: true,
+            pageLength: 25,
+            lengthMenu: [10,25,50,100],
+            searching: false,
+            ordering: false
+          });
+        });
+    </script>
+}

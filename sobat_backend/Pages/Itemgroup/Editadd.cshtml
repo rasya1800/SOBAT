@@ -1,0 +1,120 @@
+﻿@page "/Itemgroup/Editadd"
+@model sobat_backend.Pages.Itemgroup.EditaddModel
+@{
+    ViewData["Title"] = "Item Group";
+    var pageTitle = Model.Input.Id == 0 ? "Add Item Group" : "Item Group Detail";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+    <h2 class="mb-3">@pageTitle</h2>
+
+    <form method="post" class="d-flex flex-column gap-3">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Input.Id" />
+
+        <div class="row g-3">
+            <!-- Info Utama -->
+            <div class="col-lg-6">
+                <div class="fw-semibold mb-2">Info Utama</div>
+              
+                <table class="table table-sm table-bordered mb-0">
+                    <tbody>
+                        <tr>
+                            <th style="width:40%">Group</th>
+                            <td>
+                                <input asp-for="Input.GROUP_" class="form-control form-control-sm" required />
+                                <span class="text-danger" asp-validation-for="Input.GROUP_"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Nama Group</th>
+                            <td>
+                                <input asp-for="Input.NAME_GROUP" class="form-control form-control-sm" required />
+                                <span class="text-danger" asp-validation-for="Input.NAME_GROUP"></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Numbering & Audit -->
+            <div class="col-lg-6">
+                <div class="fw-semibold mb-2">Numbering & Audit</div>
+                <table class="table table-sm table-bordered mb-0">
+                    <tbody>
+                        <tr>
+                            <th style="width:40%">Prefix</th>
+                            <td>
+                                @if (Model.Input.Id != 0)
+                                {
+                                    <input asp-for="Input.PREFIX" class="form-control form-control-sm" required />
+                                }
+                                else
+                                {
+                                    <input asp-for="Input.PREFIX" class="form-control form-control-sm" required />
+                                }
+                            </td>
+                        </tr>
+                       
+                        
+                                @if (Model.Input.Id != 0)
+                                {
+                                    <input asp-for="Input.PREFIX_NO" type="number" class="form-control form-control-sm" hidden readonly required />
+                                }
+                                else
+                                {
+                                    <input asp-for="Input.PREFIX_NO" type="number" class="form-control form-control-sm" hidden required />
+                                }
+                                @if (Model.Input.Id != 0)
+                                {
+                                    <input asp-for="Input.CREATE_BY" type="number" class="form-control form-control-sm" readonly required hidden/>
+                                }
+                                else
+                                {
+                                    <input asp-for="Input.CREATE_BY" type="number" class="form-control form-control-sm" required hidden />
+                                }
+                        <input asp-for="Input.CREATE_DATE" type="datetime-local" class="form-control form-control-sm"
+                               value="@(Model.Input.CREATE_DATE.HasValue? Model.Input.CREATE_DATE.Value.ToString("yyyy-MM-ddTHH:mm") : "")" hidden />
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div class="mt-2">
+            <div class="d-flex flex-wrap gap-4">
+                <div>
+                    <span class="me-2">isActive :</span>
+                    <div class="form-check d-inline-block">
+                        <input type="checkbox"
+                               class="form-check-input"
+                               id="Input_ISACTIVE"
+                               name="Input.ISACTIVE"
+                               value="true"
+                               @(Model.Input.ISACTIVE == true ? "checked" : "") />
+                        <input type="hidden" name="Input.ISACTIVE" value="false" />
+                        <label class="form-check-label" for="Input_ISACTIVE">Active</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex justify-content-between">
+            <button type="submit"
+                    class="btn btn-outline-secondary"
+                    formnovalidate
+                    formmethod="post"
+                    formaction="@Url.Page("/Itemgroup/Editadd", new { handler = "Cancel" })">
+                Back
+            </button>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,162 @@
+﻿@page "/Events/Index"
+@model sobat_backend.Pages.Events.IndexModel
+@{
+    ViewData["Title"] = "Events";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Events</h2>
+        <a class="btn btn-success" asp-page="./Editadd">+ Add Event</a>
+    </div>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-4">
+            <input name="Q" value="@Model.Q" class="form-control" placeholder="Cari judul/deskripsi..." />
+        </div>
+        <div class="col-md-3">
+            <input type="hidden" name="PageNo" value="1" />
+            <select name="OnlyActive" class="form-select">
+                @if (Model.OnlyActive is null)
+                {
+                    <option value="" selected>All</option>
+                }
+                else
+                {
+                    <option value="">All</option>
+                }
+
+                @if (Model.OnlyActive == true)
+                {
+                    <option value="true" selected>Only Active</option>
+                }
+                else
+                {
+                    <option value="true">Only Active</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input type="number" name="PageSize" value="@Model.PageSize" min="1" max="200" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100" type="submit">Filter</button>
+        </div>
+    </form>
+
+    <div class="table-responsive flex-grow-1 overflow-auto">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th style="width:70px">No.</th>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Period</th>
+                    <th class="text-center">Active</th>
+                    <th>Last Update</th>
+                    <th style="width:90px"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var no = (Model.Page - 1) * Model.PageSize + 1;
+                }
+                @foreach (var r in Model.Rows)
+                {
+                    <tr>
+                        <td>@r.nourut</td>
+                        <td>
+                            <div class="fw-semibold">@r.Title</div>
+                            @if (!string.IsNullOrWhiteSpace(r.Description))
+                            {
+                                <div class="text-muted small">@r.Description</div>
+                            }
+                        </td>
+                        <td><div class="fw-semibold">@r.Type</div></td>
+                        <td>
+                            @if (r.StartDate.HasValue || r.EndDate.HasValue)
+                            {
+                                <div class="small">
+                                    @(r.StartDate?.ToString("yyyy-MM-dd") ?? "—") &ndash; @(r.EndDate?.ToString("yyyy-MM-dd") ?? "—")
+                                </div>
+                            }
+                        </td>
+                        <td class="text-center">
+                            @if (r.IsActive)
+                            {
+                                <input type="checkbox" class="form-check-input position-static" disabled checked="checked" />
+                            }
+                            else
+                            {
+
+                                <input type="checkbox" class="form-check-input position-static" disabled />
+                            }
+                        </td>
+                        <td>@r.LastUpdate</td>
+                        <td>
+                            <form method="post" asp-page-handler="GoEdit" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="token" value="@r.Token" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Edit</button>
+                            </form>
+                        </td>
+                    </tr>
+                    no++;
+                }
+            </tbody>
+        </table>
+    </div>
+    @{
+        var totalPages = Model.TotalPages;
+    }
+    @if (Model.Total > Model.PageSize)
+    {
+        <nav class="mt-2">
+            <ul class="pagination">
+                <!-- Prev -->
+                <li class="page-item @(Model.PageNo <= 1 ? "disabled" : "")">
+                    @if (Model.PageNo <= 1)
+                    {
+                        <span class="page-link">Prev</span>
+                    }
+                    else
+                    {
+                        <a class="page-link"
+                           asp-page="/Events/Index"
+                           asp-route-Q="@Model.Q"
+                           asp-route-OnlyActive="@(Model.OnlyActive)"
+                           asp-route-PageSize="@Model.PageSize"
+                           asp-route-PageNo="@(Model.PageNo - 1)">
+                            Prev
+                        </a>
+                    }
+                </li>
+
+                <li class="page-item disabled">
+                    <span class="page-link">Page @Model.PageNo / @totalPages</span>
+                </li>
+
+                <!-- Next -->
+                <li class="page-item @(Model.PageNo >= totalPages ? "disabled" : "")">
+                    @if (Model.PageNo >= totalPages)
+                    {
+                        <span class="page-link">Next</span>
+                    }
+                    else
+                    {
+                        <a class="page-link"
+                           asp-page="/Events/Index"
+                           asp-route-Q="@Model.Q"
+                           asp-route-OnlyActive="@(Model.OnlyActive)"
+                           asp-route-PageSize="@Model.PageSize"
+                           asp-route-PageNo="@(Model.PageNo + 1)">
+                            Next
+                        </a>
+                    }
+                </li>
+            </ul>
+        </nav>
+    }
+
+</div>

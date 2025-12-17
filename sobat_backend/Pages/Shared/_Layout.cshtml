@@ -1,0 +1,121 @@
+﻿@* _Layout.cshtml *@
+@using Microsoft.AspNetCore.Http
+@{
+    var userName = Context?.Session?.GetString("UserName");
+    var displayName = string.IsNullOrWhiteSpace(userName) ? "Account" : userName;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - sobat_backend</title>
+
+    <!-- Bootstrap 5 (CDN) - cepat & aman di Azure -->
+    <link rel="stylesheet" href="~/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/bootstrap-icons/font/bootstrap-icons.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/1.11.5/jquery.dataTables.min.css" asp-append-version="true" />
+
+
+</head>
+<body class="sb-body">
+    <!-- TOP NAV -->
+    <nav class="navbar navbar-expand navbar-dark sb-topbar fixed-top">
+        <div class="container-fluid">
+            <button id="sidebarToggle" class="btn btn-sm btn-outline-light me-2" type="button" aria-label="Toggle sidebar">
+                <i class="bi bi-list"></i> 
+            </button>
+            &nbsp;
+            <a class="navbar-brand fw-bold d-flex" asp-page="/Index">
+                <h4 class="me-2">Admin Management System</h4>
+            </a>
+
+
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle me-1"></i> @displayName
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        @* <li><a class="dropdown-item" asp-page="/Privacy">Privacy</a></li> *@
+                        <li><hr class="dropdown-divider" /></li>
+                        <li>
+                            <form method="post" asp-page="/logout"><button class="dropdown-item">Logout</button></form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="sb-layout d-flex">
+        @await Html.PartialAsync("_Sidebar")
+        <main class="sb-content flex-grow-1">
+            <div class="container-fluid py-4">
+                @RenderBody()
+            </div>
+        </main>
+
+
+
+        <!-- FOOTER -->
+        <footer class="sb-footer py-3 mt-auto">
+            <div class="container-fluid d-flex justify-content-between align-items-center small">
+                <div class="text-muted">
+                    &copy; @DateTime.Now.Year SOBAT Aquaproof. All Rights Reserved.
+                </div>
+                <div>
+                    <a href="#" class="text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-decoration-none">Terms &amp; Conditions</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+          const nav = document.getElementById('topNav');
+          if (!nav) return;
+          const setH = () => {
+            const h = nav.offsetHeight || 56;
+            document.documentElement.style.setProperty('--nav-h', h + 'px');
+          };
+          setH();
+          window.addEventListener('resize', setH);
+          if ('ResizeObserver' in window) new ResizeObserver(setH).observe(nav);
+        })();
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const body = document.body;
+            const key = "sb.sidebar.collapsed";
+            const btn = document.getElementById("sidebarToggle");
+
+            // Set collapsed = ON by default jika belum pernah disimpan
+            if (localStorage.getItem(key) === null) {
+                const isMobile = window.innerWidth < 992;
+                localStorage.setItem(key, isMobile ? "1" : "0");
+            }
+
+            const apply = () => {
+                const collapsed = localStorage.getItem(key) === "1";
+                body.classList.toggle("sb-sidenav-collapsed", collapsed);
+            };
+
+            apply();
+
+            btn?.addEventListener("click", () => {
+                const collapsed = localStorage.getItem(key) === "1";
+                localStorage.setItem(key, collapsed ? "0" : "1");
+                apply();
+            });
+        });
+    </script>
+
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

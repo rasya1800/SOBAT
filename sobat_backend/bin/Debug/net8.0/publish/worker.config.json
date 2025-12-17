@@ -1,0 +1,10 @@
+{
+  "description": {
+    "language": "dotnet-isolated",
+    "extensions": [ ".dll" ],
+    "defaultExecutablePath": "{WorkerRoot}sobat_scheduler.exe",
+    "defaultWorkerPath": "sobat_scheduler.dll",
+    "workerIndexing": "true",
+    "canUsePlaceholder": true
+  }
+}

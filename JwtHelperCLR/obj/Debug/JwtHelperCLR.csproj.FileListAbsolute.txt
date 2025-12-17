@@ -1,0 +1,9 @@
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\JwtHelperCLR\bin\Debug\JwtHelperCLR.dll
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\JwtHelperCLR\bin\Debug\JwtHelperCLR.pdb
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\JwtHelperCLR\bin\Debug\Newtonsoft.Json.dll
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\JwtHelperCLR\bin\Debug\Newtonsoft.Json.xml
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\JwtHelperCLR\obj\Debug\JwtHelperCLR.csproj.AssemblyReference.cache
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\JwtHelperCLR\obj\Debug\JwtHelperCLR.csproj.CoreCompileInputs.cache
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\JwtHelperCLR\obj\Debug\JwtHelpe.11276AA9.Up2Date
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\JwtHelperCLR\obj\Debug\JwtHelperCLR.dll
+C:\Users\dicky.afriansyah\Documents\Flutter\SOBAT\JwtHelperCLR\obj\Debug\JwtHelperCLR.pdb

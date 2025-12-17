@@ -1,0 +1,104 @@
+﻿@page "/AppUser/Editadd" 
+@model sobat_backend.Pages.AppUsers.EditaddModel
+@{
+    ViewData["Title"] = "Edit App User";
+    var isCreate = Model.Input.AppUserId == 0;
+    var pageTitle = isCreate ? "Add User" : "User Detail";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+    <h2 class="mb-3">@pageTitle</h2>
+
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Input.AppUserId" />
+
+        <!-- Row 1: Nama | Login | Department -->
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="Input.Nama" class="form-label"></label>
+                <input asp-for="Input.Nama" class="form-control" />
+                <span class="text-danger" asp-validation-for="Input.Nama"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="Input.WinLoginName" class="form-label">Login</label>
+
+                @* Hindari C# di area atribut: render 2 versi *@
+                @if (isCreate)
+                {
+                    <input asp-for="Input.WinLoginName" class="form-control" />
+                }
+                else
+                {
+                    <input asp-for="Input.WinLoginName" class="form-control" disabled="disabled" />
+                    @* Karena disabled tidak ikut ke POST, kirimkan juga via hidden *@
+                    <input type="hidden" asp-for="Input.WinLoginName" />
+                }
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="Input.IdDept" class="form-label">Department</label>
+                <input asp-for="Input.IdDept" class="form-control" />
+            </div>
+        </div>
+
+        <!-- Row 2: Email | Site | NIK -->
+        <div class="row g-3 mt-0">
+            <div class="col-md-4">
+                <label asp-for="Input.Email" class="form-label"></label>
+                <input asp-for="Input.Email" class="form-control" />
+                <span class="text-danger" asp-validation-for="Input.Email"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="Input.Site" class="form-label"></label>
+                <input asp-for="Input.Site" class="form-control" />
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="Input.Nik" class="form-label">NIK</label>
+                <input asp-for="Input.Nik" class="form-control" />
+            </div>
+        </div>
+
+        <!-- Row 3: Password/New Password | Active | Super -->
+        <div class="row g-3 mt-0">
+            <div class="col-md-4 d-flex align-items-end">
+                <div class="form-check">
+                    <input type="checkbox"
+                           class="form-check-input"
+                           id="Input_IsActive"
+                           name="Input.IsActive"
+                           value="true"
+                           @(Model.Input.IsActive == true ? "checked" : "") />
+                    <input type="hidden" name="Input.IsActive" value="false" />
+                    <label class="form-check-label" for="Input_IsActive">Active</label>
+                </div>
+            </div>
+
+            <div class="col-md-4 d-flex align-items-end">
+                <div class="form-check">
+                    <input type="checkbox"
+                           class="form-check-input"
+                           id="Input_SuperUser"
+                           name="Input.SuperUser"
+                           value="true"
+                           @(Model.Input.SuperUser == true ? "checked" : "") />
+                    <input type="hidden" name="Input.SuperUser" value="false" />
+                    <label class="form-check-label" for="Input_SuperUser">Super User</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex justify-content-between mt-3">
+            <a asp-page="./Index" class="btn btn-outline-secondary">Back</a>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,133 @@
+﻿@page "/Transaction/Index"
+@model sobat_backend.Pages.Transaction.IndexModel
+@{
+    ViewData["Title"] = "Transaction History";
+}
+
+<div class="bg-white p-3 p-md-4 rounded shadow-sm min-vh-100 d-flex flex-column">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Transaction History</h2>
+
+        <a class="btn btn-outline-primary"
+           href="@Url.Page(null, "Export", new {
+                Q = Model.Q,
+                IdCust = Model.IdCust,
+                Direction = Model.Direction,
+                StatusPPOB = Model.StatusPPOB,
+                DateFrom = Model.DateFrom?.ToString("yyyy-MM-dd"),
+                DateTo = Model.DateTo?.ToString("yyyy-MM-dd")
+           })">
+            Export CSV
+        </a>
+    </div>
+
+   <form method="get" class="row row-cols-1 row-cols-md-2 row-cols-lg-auto g-2 mb-3 align-items-end">
+    <div class="col">
+        <label class="form-label mb-0 small fw-semibold">Search</label>
+        <input name="Q" value="@Model.Q" class="form-control form-control-sm" placeholder="Cari keterangan..." />
+    </div>
+
+    <div class="col">
+        <label class="form-label mb-0 small fw-semibold">ID Cust</label>
+        <input name="IdCust" value="@(Model.IdCust?.ToString() ?? "")" type="number" class="form-control form-control-sm" />
+    </div>
+
+    <div class="col">
+        <label class="form-label mb-0 small fw-semibold">Direction</label>
+        <select name="Direction" class="form-select form-select-sm">
+            <option value="">All</option>
+            <option value="+" selected="@(Model.Direction=="+")">+</option>
+            <option value="-" selected="@(Model.Direction=="-")">-</option>
+        </select>
+    </div>
+
+    <div class="col">
+        <label class="form-label mb-0 small fw-semibold">Status PPOB</label>
+        <select name="StatusPPOB" class="form-select form-select-sm">
+            <option value="">All</option>
+            <option value="Sukses" selected="@(Model.StatusPPOB=="Sukses")">Sukses</option>
+            <option value="Pending" selected="@(Model.StatusPPOB=="Pending")">Pending</option>
+            <option value="Fail" selected="@(Model.StatusPPOB=="Fail")">Fail</option>
+        </select>
+    </div>
+
+    <div class="col">
+        <label class="form-label mb-0 small fw-semibold">Periode</label>
+        <div class="d-flex gap-1">
+            <input name="DateFrom" value="@(Model.DateFrom?.ToString("yyyy-MM-dd") ?? "")" type="date" class="form-control form-control-sm" />
+            <input name="DateTo" value="@(Model.DateTo?.ToString("yyyy-MM-dd") ?? "")" type="date" class="form-control form-control-sm" />
+        </div>
+    </div>
+
+    <div class="col">
+        <label class="form-label mb-0 small fw-semibold">Rows</label>
+        <input type="number" name="PageSize" value="@Model.PageSize" min="1" max="200" class="form-control form-control-sm" />
+    </div>
+
+    <div class="col d-flex align-items-end">
+        <button class="btn btn-primary btn-sm w-100" type="submit">Filter</button>
+    </div>
+</form>
+
+
+    <div class="table-responsive flex-grow-1 overflow-auto">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th style="width:80px">No.</th>
+                    <th>Transaction ID</th>
+                    <th>Customer Name</th>
+                    <th>Profesi</th>
+                    <th>No. HP</th>
+                    <th class="text-center">Direction</th>
+                    <th class="text-end">Points</th>
+                    <th>Keterangan</th>
+                    <th class="text-center">Status PPOB</th>
+                    <th class="text-end">Nominal</th>
+                    <th>UserUpdate</th>
+                    <th>LastUpdate</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var no = (Model.Page - 1) * Model.PageSize + 1;
+                }
+                @foreach (var r in Model.Rows)
+                {
+                    <tr>
+                        <td>@no</td>
+                        <td>@r.TransactionId</td>
+                        <td>@r.CustomerName</td>
+                        <td>@r.Profesi</td>
+                        <td>@r.NoHp</td>
+                        <td class="text-center">@r.Direction</td>
+                        <td class="text-end">@r.Poin</td>
+                        <td>@r.Keterangan</td>
+                        <td class="text-center">@r.StatusPPOB</td>
+                        <td class="text-end">@((r.Nominal ?? 0).ToString("N0"))</td>
+                        <td>@r.UserUpdate</td>
+                        <td>@r.Tanggal.ToString("dd/MM/yy HH:mm")</td>
+                    </tr>
+                    no++;
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model.Total > Model.PageSize)
+    {
+        var totalPages = (int)Math.Ceiling((double)Model.Total / Model.PageSize);
+        <nav class="mt-2">
+            <ul class="pagination">
+                <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                    <a class="page-link" href="?@($"Q={Model.Q}&IdCust={Model.IdCust}&Direction={Model.Direction}&StatusPPOB={Model.StatusPPOB}&DateFrom={Model.DateFrom:yyyy-MM-dd}&DateTo={Model.DateTo:yyyy-MM-dd}&PageSize={Model.PageSize}&Page={Model.Page - 1}")">first</a>
+                </li>
+                <li class="page-item disabled"><span class="page-link">Page @Model.Page / @totalPages</span></li>
+                <li class="page-item @(Model.Page >= totalPages ? "disabled" : "")">
+                    <a class="page-link" href="?@($"Q={Model.Q}&IdCust={Model.IdCust}&Direction={Model.Direction}&StatusPPOB={Model.StatusPPOB}&DateFrom={Model.DateFrom:yyyy-MM-dd}&DateTo={Model.DateTo:yyyy-MM-dd}&PageSize={Model.PageSize}&Page={Model.Page + 1}")">next</a>
+                </li>
+            </ul>
+        </nav>
+    }
+</div>
